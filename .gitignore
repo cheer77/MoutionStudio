@@ -8,6 +8,19 @@ models/
 *.mp3
 *.MP3
 .DS_Store
-projects/*/src/
-projects/*/work/
-projects/*/render/
+
+# Keep individual jobs and media local. Shared presets live in library/.
+/images/
+/results/
+/projects/*
+!/projects/smoke/
+!/projects/templates/
+/projects/**/src/
+/projects/**/work/
+/projects/**/render/
+.hyperframes/
+__pycache__/
+*.py[cod]
+/reports/*.jpg
+/reports/*.json
+/reports/*.sha256
