@@ -1,0 +1,194 @@
+[
+  {
+    "id": "01-icon-row-pop",
+    "duration": 4,
+    "lint": 0,
+    "log": "◆  Linting 01-icon-row-pop/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "02-glow-button-hover",
+    "duration": 6.15,
+    "lint": 0,
+    "log": "◆  Linting 02-glow-button-hover/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "03-handle-pill",
+    "duration": 4,
+    "lint": 0,
+    "log": "◆  Linting 03-handle-pill/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "04-imessage-chat",
+    "duration": 14,
+    "lint": 0,
+    "log": "◆  Linting 04-imessage-chat/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "05-cover-carousel",
+    "duration": 6,
+    "lint": 0,
+    "log": "◆  Linting 05-cover-carousel/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "06-orbit-cluster",
+    "duration": 10.5,
+    "lint": 0,
+    "log": "◆  Linting 06-orbit-cluster/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "07-slide-titles",
+    "duration": 7.6,
+    "lint": 0,
+    "log": "◆  Linting 07-slide-titles/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "08-subscribe-click",
+    "duration": 4,
+    "lint": 0,
+    "log": "◆  Linting 08-subscribe-click/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "09-stats-bubble",
+    "duration": 2.05,
+    "lint": 0,
+    "log": "◆  Linting 09-stats-bubble/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "10-ai-prompt-flow",
+    "duration": 13,
+    "lint": 0,
+    "log": "◆  Linting 10-ai-prompt-flow/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "11-story-carousel",
+    "duration": 4.7,
+    "lint": 0,
+    "log": "◆  Linting 11-story-carousel/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "12-cta-line-reveal",
+    "duration": 6,
+    "lint": 0,
+    "log": "◆  Linting 12-cta-line-reveal/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "13-hire-cards-orbit",
+    "duration": 13,
+    "lint": 0,
+    "log": "◆  Linting 13-hire-cards-orbit/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "14-widgets-dock-photo",
+    "duration": 9.2,
+    "lint": 0,
+    "log": "◆  Linting 14-widgets-dock-photo/index.html\n\n  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on \"#cursor\" for x between 3.55s and 3.85s.\n    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`.\n  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on \".dk\" for scale, y between 4.20s and 4.40s.\n    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`.\n  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on \".c\" for opacity between 4.20s and 4.38s.\n    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`.\n  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on \".dk\" for scale, y between 4.70s and 4.90s.\n    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`.\n  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on \".c\" for opacity between 4.70s and 4.88s.\n    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`.\n  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on \".dk\" for scale, y between 5.20s and 5.40s.\n    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`.\n  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on \".c\" for opacity between 5.20s and 5.38s.\n    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`.\n  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on \".dk\" for scale between 5.85s and 5.90s.\n    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`.\n\n◇  0 error(s), 8 warning(s)\n"
+  },
+  {
+    "id": "15-post-card",
+    "duration": 5,
+    "lint": 0,
+    "log": "◆  Linting 15-post-card/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "16-folder-open",
+    "duration": 15,
+    "lint": 0,
+    "log": "◆  Linting 16-folder-open/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "17-gallery-generate",
+    "duration": 8,
+    "lint": 0,
+    "log": "◆  Linting 17-gallery-generate/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "18-destination-carousel",
+    "duration": 12,
+    "lint": 0,
+    "log": "◆  Linting 18-destination-carousel/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "19-checklist-toggle",
+    "duration": 5.5,
+    "lint": 0,
+    "log": "◆  Linting 19-checklist-toggle/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "20-notification-cloud",
+    "duration": 10,
+    "lint": 0,
+    "log": "◆  Linting 20-notification-cloud/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "21-calendar-flip",
+    "duration": 9.3,
+    "lint": 0,
+    "log": "◆  Linting 21-calendar-flip/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "22-continue-done",
+    "duration": 4,
+    "lint": 0,
+    "log": "◆  Linting 22-continue-done/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "23-five-stars",
+    "duration": 3,
+    "lint": 0,
+    "log": "◆  Linting 23-five-stars/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "24-notification-stack",
+    "duration": 3,
+    "lint": 0,
+    "log": "◆  Linting 24-notification-stack/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "25-message-banner",
+    "duration": 3,
+    "lint": 0,
+    "log": "◆  Linting 25-message-banner/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "26-live-avatar",
+    "duration": 4,
+    "lint": 0,
+    "log": "◆  Linting 26-live-avatar/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "27-transactions-feed",
+    "duration": 4,
+    "lint": 0,
+    "log": "◆  Linting 27-transactions-feed/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "28-line-chart",
+    "duration": 4,
+    "lint": 0,
+    "log": "◆  Linting 28-line-chart/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "29-donut-chart",
+    "duration": 4,
+    "lint": 0,
+    "log": "◆  Linting 29-donut-chart/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "30-bar-chart",
+    "duration": 4,
+    "lint": 0,
+    "log": "◆  Linting 30-bar-chart/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "31-phone-chat",
+    "duration": 10,
+    "lint": 0,
+    "log": "◆  Linting 31-phone-chat/index.html\n\n◇  0 errors, 0 warnings\n"
+  },
+  {
+    "id": "32-icon-pop",
+    "duration": 3,
+    "lint": 0,
+    "log": "◆  Linting 32-icon-pop/index.html\n\n◇  0 errors, 0 warnings\n"
+  }
+]

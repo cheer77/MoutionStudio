@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Библиотека анимаций для Reels</title>
+<style>
+:root{--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#86868b;--bg:#f5f5f7;--blue:#0071e3;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Inter,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+header{max-width:1280px;margin:0 auto;padding:56px 24px 12px}
+h1{font-size:44px;letter-spacing:-1.2px;margin:0 0 8px}header p{margin:0;color:var(--ink2);font-size:17px;max-width:760px;line-height:1.45}
+.bar{max-width:1280px;margin:0 auto;padding:18px 24px 6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar input{flex:1;min-width:220px;font:inherit;font-size:15px;padding:10px 16px;border-radius:12px;border:1px solid #d2d2d7;background:#fff;outline:none}
+.bar input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.15)}
+.chip{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:0;background:#e8e8ed;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--ink);color:#fff}
+.grid{max-width:1280px;margin:0 auto;padding:18px 24px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.c{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05),0 8px 26px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.c video{width:100%;aspect-ratio:9/16;display:block;background:#fff;object-fit:cover}
+.m{padding:14px 16px 16px}.n{font-size:12px;color:var(--ink3);font-weight:600;letter-spacing:.3px}
+.t{font-size:17px;font-weight:600;letter-spacing:-.3px;margin:3px 0 6px}.w{font-size:13.5px;color:var(--ink2);line-height:1.4}
+.k{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.k span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--bg);color:var(--ink2)}
+.cp{margin-top:12px;font:inherit;font-size:13px;padding:7px 12px;border-radius:10px;border:0;background:#e8f1fd;color:var(--blue);cursor:pointer;align-self:flex-start}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink3);padding:60px 0}
+.st{max-width:1280px;margin:0 auto;padding:6px 24px 4px}.st h2{font-size:26px;letter-spacing:-.6px;margin:10px 0 12px}.sc{margin-bottom:18px;display:flex;gap:20px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 8px 26px rgba(0,0,0,.06);align-items:flex-start;flex-wrap:wrap}.sc video{width:200px;aspect-ratio:9/16;border-radius:14px;background:#000}.sc .sm{flex:1;min-width:260px}.sc img{width:100%;border-radius:12px;margin-top:10px}
+</style></head><body>
+<header><h1>Библиотека анимаций</h1><p>32 сцены в стиле Apple и 3 готовых стиля роликов для Reels (1080×1920, 30 fps, HyperFrames). Чтобы использовать сцену в другом чате, назовите её номер или название — скилл <b>reels-animation-library</b> возьмёт файлы отсюда.</p></header>
+<section class="st"><h2>Стили роликов</h2><div class="sc"><div><h3 style="margin:2px 0 8px;font-size:19px">Пиксель + бирюза: «пополам» ↔ спикер</h3><p style="margin:0 0 8px;color:#6e6e73;line-height:1.45">Говорящая голова поверх нарезки пользователя: бирюзовая панель 40 % сверху с пиксельными иконками и плашками чередуется со спикером во весь экран; белые строчные субтитры SF Pro, стеклянная бирюзовая капсула; хук — крупное слово за спиной спикера и пиксельная иконка снизу.</p><p style="margin:0;color:#86868b;font-size:14px">Звук: Голос без обработки, музыки нет; клики по словам (AppleClick5 реже и с разной громкостью), вся дорожка эффектов −8 дБ.</p><p style="margin:8px 0 0;font-size:13px;color:#0071e3">styles/gastro-pixel-teal/STYLE.md</p></div></div><div class="sc"><div><h3 style="margin:2px 0 8px;font-size:19px">Бирюза и золото: Apple-минимализм со светлыми вставками</h3><p style="margin:0 0 8px;color:#6e6e73;line-height:1.45">Спикер ↔ полноэкранные светлые вставки-интерфейсы (крупная цифра бирюза→золото, iPhone, iMessage, окно нейросети, «было/стало», кнопка). Субтитры SF Pro белые с серым градиентом и объёмной тенью, акцент в стеклянной бирюзовой капсуле; наезды по линии глаз и удар-зум; 4 белые вспышки.</p><p style="margin:0;color:#86868b;font-size:14px">Звук: Голос «чистый» −14 LUFS, музыка Goals And Dreams −29 LUFS с приглушением, клики AppleClick/AppleClick5, вуш Short2 на зумах, Money2, Bells2, snapchat-message.</p><p style="margin:8px 0 0;font-size:13px;color:#0071e3">styles/painting-teal-gold/STYLE.md</p></div></div><div class="sc"><div><h3 style="margin:2px 0 8px;font-size:19px">Заметки монтажёра: салатовый пиксель на тёмном</h3><p style="margin:0 0 8px;color:#6e6e73;line-height:1.45">Рубрика-разбор: тёмный пиксельный фон, титул с капсулой серии и цифрой из салатовых вокселей, фильмы-примеры с хроматическими краями и таймером длины плана, пиксельные иконки, экран пополам, светлая «салатовая дымка». Мелкие слова SF Pro 58 px белые, акценты NeutralFace капсом с салатовым градиентом и объёмной тенью, 4 анимации акцентов.</p><p style="margin:0;color:#86868b;font-size:14px">Звук: Голос −14 LUFS, Lo-Fi 50 % на фразе титула, связки вуш + райзер на смысловых стыках, клики по словам, музыка −30 LUFS с динамикой (громче на вставках, провалы с эхом на важных фразах).</p><p style="margin:8px 0 0;font-size:13px;color:#0071e3">styles/editor-notes-lime-pixel/STYLE.md</p></div></div></section>
+<div class="bar"><input id="q" placeholder="Поиск: график, кнопка, чат, карусель…"><span id="types"></span></div>
+<div class="grid" id="g"></div>
+<script type="module">
+const CAT=await (await fetch("./catalog.json")).json();
+const types=["Все",...new Set(CAT.map(c=>c.type.split(" / ")[0]))];let cur="Все";
+const tb=document.getElementById("types");
+types.forEach(t=>{const b=document.createElement("button");b.className="chip"+(t===cur?" on":"");b.textContent=t;b.onclick=()=>{cur=t;[...tb.children].forEach(x=>x.classList.toggle("on",x===b));draw()};tb.appendChild(b)});
+const g=document.getElementById("g"),q=document.getElementById("q");q.oninput=draw;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.2});
+function draw(){const s=q.value.trim().toLowerCase();io.disconnect();g.innerHTML="";
+ const list=CAT.filter(c=>(cur==="Все"||c.type.startsWith(cur))&&(!s||(c.id+c.title+c.type+c.tags+c.what+c.use).toLowerCase().includes(s)));
+ if(!list.length){g.innerHTML='<div class="empty">Ничего не найдено</div>';return}
+ list.forEach(c=>{const d=document.createElement("div");d.className="c";
+  d.innerHTML=`<video src="${c.id}/preview.mp4" muted loop playsinline preload="metadata"></video><div class="m"><div class="n">№ ${c.id.slice(0,2)} · ${c.dur} с</div><div class="t">${c.title}</div><div class="w">${c.what}</div><div class="k">${c.tags.split(",").map(x=>`<span>${x.trim()}</span>`).join("")}</div><button class="cp">Скопировать запрос</button></div>`;
+  d.querySelector(".cp").onclick=async e=>{try{await navigator.clipboard.writeText(`Используй анимацию №${c.id.slice(0,2)} «${c.title}» из моей библиотеки`);e.target.textContent="Скопировано ✓"}catch(_){e.target.textContent="№ "+c.id.slice(0,2)}};
+  g.appendChild(d);io.observe(d.querySelector("video"))});}
+draw();
+</script></body></html>

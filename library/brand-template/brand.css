@@ -1,0 +1,55 @@
+/* Брендовые переменные. Подключается в сцене ПОСЛЕ ../shared/apple.css:
+   <link rel="stylesheet" href="brand.css">
+   Переопределяет те же переменные, что и apple.css, плюс переменные субтитров.
+   Claude заполняет значения по BRAND.md. */
+
+/* Шрифты: положи файлы в library/fonts и укажи путь относительно сцены,
+   либо оставь local(...) для шрифтов, установленных в системе. */
+@font-face { font-family: "Brand Main";   src: local("Inter"), local("Inter Variable"); font-weight: 100 900; }
+@font-face { font-family: "Brand Accent"; src: local("Inter"), local("Inter Variable"); font-weight: 100 900; }
+
+:root {
+  /* шрифты */
+  --font: "Brand Main", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Inter, Arial, sans-serif;
+  --font-accent: "Brand Accent", var(--font);
+
+  /* базовые цвета (те же имена, что в apple.css) */
+  --bg: #ffffff;
+  --bg-soft: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-2: #6e6e73;
+  --ink-3: #86868b;
+  --line: #d2d2d7;
+  --fill: #e8e8ed;
+  --blue: #0071e3;      /* акцент 1: кнопки, ссылки, капсулы во всех сценах */
+  --blue-2: #2997ff;    /* светлый оттенок акцента 1 (градиенты кнопок) */
+  --teal: #30b0c7;      /* акцент 2 */
+  --green: #34c759;     /* позитив */
+  --red: #ff3b30;       /* негатив */
+  --pink: #ff2d55;
+  --orange: #ff9f0a;
+  --yellow: #ffd60a;
+  --purple: #af52de;
+  --indigo: #5e5ce6;
+
+  /* бренд */
+  --accent: var(--blue);
+  --accent-2: var(--teal);
+  --dark: #0e0f0b;
+  --number-gradient: linear-gradient(135deg, var(--accent-2), var(--accent));
+
+  /* субтитры */
+  --sub-small-size: 58px;
+  --sub-small-weight: 500;
+  --sub-key-size: 130px;
+  --sub-key-weight: 700;
+  --sub-key-tracking: -3px;
+  --sub-color: #ffffff;
+  --sub-key-color: #ffffff;
+  --sub-gradient: linear-gradient(180deg, #ffffff 0%, #ffffff 42%, #c4cacf 100%);
+  --sub-shadow: drop-shadow(0 3px 0 rgba(0,0,0,.38)) drop-shadow(0 10px 22px rgba(0,0,0,.5));
+  --sub-top-speaker: 1130px;
+  --sub-top-insert: 860px;
+  --capsule-bg: linear-gradient(160deg, color-mix(in srgb, var(--accent) 55%, transparent), color-mix(in srgb, var(--accent) 50%, black 10%));
+  --text-transform: none; /* lowercase — если в брендбуке «всё строчными» */
+}

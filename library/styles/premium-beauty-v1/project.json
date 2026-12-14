@@ -1,0 +1,13 @@
+{
+ "source":"src/input.mp4","output":"campaign-v1.mp4",
+ "brand":"BRAND","title":"Collection",
+ "products":{"a":"src/a.png","b":"src/b.png"},
+ "scenes":[
+  {"kind":"hook","src":0,"pair":["a","b"],"copy":["2","шага","утром","вечером"]},
+  {"kind":"portrait","src":94,"lines":[[0,"Первый шаг",0],[42,"и второй",1]]},
+  {"kind":"product","src":182,"item":"a","label":"ШАГ 1","badge":"01","lines":[[0,"Первый шаг",1]]},
+  {"kind":"product","src":313,"item":"b","mask":"arch","label":"ШАГ 2","badge":"02","lines":[[0,"Второй шаг",1]]},
+  {"kind":"split","src":444,"pair":["a","b"],"copy":["День","Ночь"]},
+  {"kind":"hero","src":599,"items":["a","b"]}
+ ]
+}

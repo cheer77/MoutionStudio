@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Карточка бренда 1080×1920: цвета, шрифты и 4 пресета субтитров на одном кадре.
+     Читает brand.css из этой же папки. Снимок: node shot.mjs (см. 03-BRANDBOOK-for-Claude.md). -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<style>
+  html, body { margin: 0; }
+  * { box-sizing: border-box; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg-soft);
+          font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .top { padding: 90px 80px 0; }
+  .kick { font-size: 34px; color: var(--ink-3); font-weight: 500; letter-spacing: -.3px; }
+  .name { font-family: var(--font-accent); font-size: 112px; font-weight: 800; letter-spacing: -4px; line-height: .95; margin-top: 10px; text-transform: var(--text-transform); }
+  .handle { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; padding: 14px 30px 14px 16px; border-radius: 999px;
+            background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.04), 0 18px 50px rgba(0,0,0,.10); font-size: 38px; font-weight: 600; }
+  .handle i { width: 52px; height: 52px; border-radius: 50%; background: var(--accent); display: block; }
+  .sw { display: flex; gap: 18px; margin-top: 54px; }
+  .sw div { flex: 1; height: 150px; border-radius: 28px; position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .sw span { position: absolute; left: 0; right: 0; bottom: -40px; text-align: center; font-size: 22px; color: var(--ink-2); }
+  .num { margin-top: 90px; font-family: var(--font-accent); font-size: 230px; font-weight: 800; letter-spacing: -10px; line-height: .9;
+         background: var(--number-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .num small { font-size: 60px; letter-spacing: -1px; color: var(--ink); -webkit-text-fill-color: var(--ink); font-weight: 700; margin-left: 12px; }
+  .grid { position: absolute; left: 40px; right: 40px; top: 1010px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .cell { position: relative; height: 410px; border-radius: 30px; overflow: hidden;
+          background: radial-gradient(70% 60% at 50% 30%, #6b7280, #2b2f36 70%, #16181c); }
+  .cell::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+  .lab { position: absolute; left: 18px; top: 16px; z-index: 3; font-size: 22px; font-weight: 600; color: #fff; background: rgba(0,0,0,.35);
+         padding: 6px 14px; border-radius: 999px; }
+  .sub { position: absolute; left: 0; right: 0; bottom: 56px; z-index: 2; text-align: center; color: var(--sub-color); text-transform: var(--text-transform); }
+  .s { font-size: calc(var(--sub-small-size) * .62); font-weight: var(--sub-small-weight); text-shadow: 0 3px 14px rgba(0,0,0,.65); }
+  .k { display: inline-block; font-size: calc(var(--sub-key-size) * .62); font-weight: var(--sub-key-weight); letter-spacing: calc(var(--sub-key-tracking) * .62);
+       line-height: .9; margin-top: 4px; }
+  .A .k { background: var(--sub-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; filter: var(--sub-shadow); }
+  .B .k { padding: 10px 28px 14px; border-radius: 999px; background: var(--capsule-bg); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 30px rgba(0,0,0,.35); color: #fff; }
+  .C .k { font-family: var(--font-accent); text-transform: uppercase; font-weight: 900; letter-spacing: 0;
+          background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 35%, white), var(--accent) 50%, color-mix(in srgb, var(--accent) 75%, black));
+          -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 0 rgba(0,0,0,.45)) drop-shadow(0 12px 24px rgba(0,0,0,.45)); }
+  .D .k { color: var(--ink); padding: 2px 18px 8px; background: linear-gradient(transparent 12%, var(--accent) 12%, var(--accent) 92%, transparent 92%); color: #fff; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 30px; font-size: 22px; color: var(--ink-3); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-duration="1" data-width="1080" data-height="1920">
+  <div class="top">
+    <div class="kick" id="topic">тема блога</div>
+    <div class="name" id="name">Мой бренд</div>
+    <div class="handle"><i></i><span id="handle">@nickname</span></div>
+    <div class="sw">
+      <div style="background:var(--accent)"><span>акцент 1</span></div>
+      <div style="background:var(--accent-2)"><span>акцент 2</span></div>
+      <div style="background:var(--ink)"><span>текст</span></div>
+      <div style="background:var(--dark)"><span>тёмный</span></div>
+      <div style="background:var(--green)"><span>плюс</span></div>
+      <div style="background:var(--red)"><span>минус</span></div>
+    </div>
+    <div class="num">3<small>секунды на хук</small></div>
+  </div>
+  <div class="grid">
+    <div class="cell A"><div class="lab">A · Apple</div><div class="sub"><div class="s">вот что важно</div><div class="k">монтаж</div></div></div>
+    <div class="cell B"><div class="lab">B · капсула</div><div class="sub"><div class="s">вот что важно</div><div class="k">монтаж</div></div></div>
+    <div class="cell C"><div class="lab">C · акцент</div><div class="sub"><div class="s">вот что важно</div><div class="k">монтаж</div></div></div>
+    <div class="cell D"><div class="lab">D · маркер</div><div class="sub"><div class="s">вот что важно</div><div class="k">монтаж</div></div></div>
+  </div>
+  <div class="foot"><span>основной шрифт · акцентный шрифт</span><span>1080 × 1920</span></div>
+</div>
+<script>
+  // Тексты карточки: ?name=…&handle=…&topic=… в адресе (необязательно)
+  const q = new URLSearchParams(location.search);
+  for (const id of ['name', 'handle', 'topic']) if (q.get(id)) document.getElementById(id).textContent = q.get(id);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = { seek() {} };
+</script>
+</body>
+</html>

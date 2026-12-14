@@ -1,0 +1,32 @@
+[
+  {
+    "at": 0,
+    "db": -9,
+    "file": "SFX_MiniPack/Click | Bells | Pops (Клики)/Pop4.mp3"
+  },
+  {
+    "at": 0.32,
+    "db": -15,
+    "file": "SFX_MiniPack/Whoosh | Swoosh (Переходы)/Short2.mp3"
+  },
+  {
+    "at": 0.65,
+    "db": 1,
+    "file": "SFX_MiniPack/Click | Bells | Pops (Клики)/AppleClick5.MP3"
+  },
+  {
+    "at": 0.79,
+    "db": 0,
+    "file": "SFX_MiniPack/Click | Bells | Pops (Клики)/AppleClick5.MP3"
+  },
+  {
+    "at": 1.58,
+    "db": -5,
+    "file": "SFX_MiniPack/Click | Bells | Pops (Клики)/Bells2.mp3"
+  },
+  {
+    "at": 3.35,
+    "db": -3,
+    "file": "SFX_MiniPack/Click | Bells | Pops (Клики)/AppleClick5.MP3"
+  }
+]

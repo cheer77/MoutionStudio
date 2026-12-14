@@ -1,0 +1,13 @@
+.cache/
+.venv/
+node_modules/
+models/
+*.zip
+*.mp4
+*.wav
+*.mp3
+*.MP3
+.DS_Store
+projects/*/src/
+projects/*/work/
+projects/*/render/

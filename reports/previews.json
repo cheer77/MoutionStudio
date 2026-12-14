@@ -1,0 +1,322 @@
+[
+  {
+    "file": "library/animations/01-icon-row-pop/preview.mp4",
+    "duration": 4.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "120",
+    "error": ""
+  },
+  {
+    "file": "library/animations/02-glow-button-hover/preview.mp4",
+    "duration": 6.166667,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "185",
+    "error": ""
+  },
+  {
+    "file": "library/animations/03-handle-pill/preview.mp4",
+    "duration": 4.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "120",
+    "error": ""
+  },
+  {
+    "file": "library/animations/04-imessage-chat/preview.mp4",
+    "duration": 14.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "420",
+    "error": ""
+  },
+  {
+    "file": "library/animations/05-cover-carousel/preview.mp4",
+    "duration": 6.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "180",
+    "error": ""
+  },
+  {
+    "file": "library/animations/06-orbit-cluster/preview.mp4",
+    "duration": 10.5,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "315",
+    "error": ""
+  },
+  {
+    "file": "library/animations/07-slide-titles/preview.mp4",
+    "duration": 7.6,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "228",
+    "error": ""
+  },
+  {
+    "file": "library/animations/08-subscribe-click/preview.mp4",
+    "duration": 4.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "120",
+    "error": ""
+  },
+  {
+    "file": "library/animations/09-stats-bubble/preview.mp4",
+    "duration": 2.033333,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "61",
+    "error": ""
+  },
+  {
+    "file": "library/animations/10-ai-prompt-flow/preview.mp4",
+    "duration": 13.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "390",
+    "error": ""
+  },
+  {
+    "file": "library/animations/11-story-carousel/preview.mp4",
+    "duration": 4.7,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "141",
+    "error": ""
+  },
+  {
+    "file": "library/animations/12-cta-line-reveal/preview.mp4",
+    "duration": 6.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "180",
+    "error": ""
+  },
+  {
+    "file": "library/animations/13-hire-cards-orbit/preview.mp4",
+    "duration": 13.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "390",
+    "error": ""
+  },
+  {
+    "file": "library/animations/14-widgets-dock-photo/preview.mp4",
+    "duration": 9.2,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "276",
+    "error": ""
+  },
+  {
+    "file": "library/animations/15-post-card/preview.mp4",
+    "duration": 5.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "150",
+    "error": ""
+  },
+  {
+    "file": "library/animations/16-folder-open/preview.mp4",
+    "duration": 15.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "450",
+    "error": ""
+  },
+  {
+    "file": "library/animations/17-gallery-generate/preview.mp4",
+    "duration": 8.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "240",
+    "error": ""
+  },
+  {
+    "file": "library/animations/18-destination-carousel/preview.mp4",
+    "duration": 12.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "360",
+    "error": ""
+  },
+  {
+    "file": "library/animations/19-checklist-toggle/preview.mp4",
+    "duration": 5.5,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "165",
+    "error": ""
+  },
+  {
+    "file": "library/animations/20-notification-cloud/preview.mp4",
+    "duration": 10.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "300",
+    "error": ""
+  },
+  {
+    "file": "library/animations/21-calendar-flip/preview.mp4",
+    "duration": 9.3,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "279",
+    "error": ""
+  },
+  {
+    "file": "library/animations/22-continue-done/preview.mp4",
+    "duration": 4.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "120",
+    "error": ""
+  },
+  {
+    "file": "library/animations/23-five-stars/preview.mp4",
+    "duration": 3.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "90",
+    "error": ""
+  },
+  {
+    "file": "library/animations/24-notification-stack/preview.mp4",
+    "duration": 3.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "90",
+    "error": ""
+  },
+  {
+    "file": "library/animations/25-message-banner/preview.mp4",
+    "duration": 3.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "90",
+    "error": ""
+  },
+  {
+    "file": "library/animations/26-live-avatar/preview.mp4",
+    "duration": 4.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "120",
+    "error": ""
+  },
+  {
+    "file": "library/animations/27-transactions-feed/preview.mp4",
+    "duration": 4.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "120",
+    "error": ""
+  },
+  {
+    "file": "library/animations/28-line-chart/preview.mp4",
+    "duration": 4.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "120",
+    "error": ""
+  },
+  {
+    "file": "library/animations/29-donut-chart/preview.mp4",
+    "duration": 4.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "120",
+    "error": ""
+  },
+  {
+    "file": "library/animations/30-bar-chart/preview.mp4",
+    "duration": 4.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "120",
+    "error": ""
+  },
+  {
+    "file": "library/animations/31-phone-chat/preview.mp4",
+    "duration": 10.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "300",
+    "error": ""
+  },
+  {
+    "file": "library/animations/32-icon-pop/preview.mp4",
+    "duration": 3.0,
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "90",
+    "error": ""
+  }
+]

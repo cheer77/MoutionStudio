@@ -1,0 +1,23 @@
+{
+ "version":"1.0",
+ "palette":{"ink":"#422335","rose":"#ae365e","milk":"#fff9ee","pink":"#ffc9da","lav":"#dacaff",
+ "hook":["#ffcfdd","#ffdaab","#d8c8ff","#ffcdda"],"split":["#ffdaa1","#ffd2d4","#cbb7ff","#ebcfee"],
+ "liquid":["#f4bdcc85","#cbb5f7a8","#eed2eecc"],"hero":["#fbc8d8","#dfd1fe"],"stone":["#edd3df","#fff5ee","#d7b6df","#fff6ee"]},
+ "fonts":{"sans":"Inter","display":"Georgia","captionSize":61,"weight":600},
+ "motion":{"intensity":1,"transitionFrames":12,"rise":0.5,"stagger":0.106,"sweep":1.22,"captionFrames":6},
+ "durationFrames":{"hook":94,"portrait":88,"product":131,"split":155,"hero":98},
+ "audio":{"effects":true,"gainDb":5,"left":0.54,"highpass":82,"declick":3.8,"noise":1.6,"tail":0.24,
+ "eq":[-1.2,-1.1,1.5],"ratio":2.3,"target":-15.8,"truePeak":-2.3,"limit":0.78,"duck":0.08,
+ "cues":{
+ "hook":[[0.061,"Pop4",0.127,-30],[0.217,"Bells1",0.152,-23],[0.492,"Short4",0.122,-33],[0.606,"Bells2",0.281,-21]],
+ "portrait":[],
+ "product":[[0.064,"Pop2",0.054,-32],[0.408,"Bells4",0.105,-24]],
+ "arch":[[0.02,"Short2",0.147,-33],[0.27,"Bells2",0.281,-24]],
+ "corner":[[0.059,"Pop4",0.127,-32],[0.384,"Bells1",0.152,-24]],
+ "full":[[0.055,"Pop3",0.031,-33]],
+ "split":[[0.025,"Short4",0.122,-34],[0.079,"Bells1",0.152,-24],[0.585,"Bells2",0.281,-23]],
+ "hero":[[0.057,"Short2",0.147,-34],[0.229,"Bells4",0.105,-21],[0.571,"Bells1",0.152,-24]]
+ }},
+ "render":{"crf":15,"preset":"fast","jpeg":99,"threads":6,"bitrate":256,"grade":true},
+ "qa":{"maxTruePeak":-1,"loudnessTolerance":2,"minCaptionScale":0.68}
+}

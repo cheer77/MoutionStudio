@@ -1,0 +1,4 @@
+interface:
+  display_name: "Premium Beauty Motion"
+  short_description: "Монтаж и графика в стиле Premium Beauty V3"
+  default_prompt: "Примени $premium-beauty-motion к материалам нового проекта и проверь сцены и звук."

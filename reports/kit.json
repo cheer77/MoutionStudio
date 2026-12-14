@@ -1,0 +1,1967 @@
+{
+  "vendor/reels-claude-kit/02-SKILLS-for-Claude.md": {
+    "lines": 107,
+    "sections": [
+      "# Навыки для монтажа Reels — инструкция для Claude",
+      "## Для Claude: как вести установку",
+      "## Что ставим",
+      "## Шаг 0. Проверка",
+      "## Шаг 1. Папка для навыков",
+      "## Шаг 2. Резервная копия старых версий (если есть)",
+      "## Шаг 3. Копируем навыки",
+      "## Шаг 4. Bun для `reanimate`",
+      "## Шаг 5. Тест: дорендерить два превью",
+      "## Шаг 6. Показать галерею",
+      "## Шаг 7 (по желанию). Навык для приложения Claude",
+      "## Шаг 8. Итог"
+    ],
+    "dependencies": [],
+    "review": [
+      "[ -d ~/ReelsStudio/tools/node_modules/playwright ] && echo \"студия есть\" || echo \"нет студии\"",
+      "mkdir -p ~/.claude/skills",
+      "B=~/.claude/skills-backup-$(date +%Y%m%d-%H%M)",
+      "  [ -e ~/.claude/skills/$s ] && mkdir -p \"$B\" && mv ~/.claude/skills/$s \"$B/\" && echo \"старая $s → $B\"",
+      "cp -R skills/reels-animation-library skills/reanimate ~/.claude/skills/",
+      "chmod +x ~/.claude/skills/reels-animation-library/tools/sheet.sh",
+      "ls ~/.claude/skills",
+      "L=~/.claude/skills/reels-animation-library",
+      "open ~/.claude/skills/reels-animation-library/library/index.html",
+      "cd ~/.claude/skills && zip -qr ~/ReelsStudio/reels-animation-library.zip reels-animation-library -x '*/preview.mp4' '*.DS_Store'",
+      "ls -lh ~/ReelsStudio/reels-animation-library.zip",
+      "И объясни: приложение Claude → Settings (Настройки) → Capabilities → Skills → «Upload skill» → выбрать этот архив. Должно быть включено «Code execution and file creation». Подробно: https://support.claude.com/en/articles/12512180",
+      "- ✓ навыки установлены в `~/.claude/skills`;"
+    ],
+    "sha256": "524837bce04ce4e1da4d558ef44578a5cf82b49aa1fef7726f4618b68dd837df"
+  },
+  "vendor/reels-claude-kit/04-PROMPTS.md": {
+    "lines": 127,
+    "sections": [
+      "# Готовые запросы для монтажа",
+      "## Как устроен монтаж ролика",
+      "## Первый ролик",
+      "## Анимации из библиотеки",
+      "## Субтитры и текст",
+      "## Правки",
+      "## Концовка и призыв",
+      "## Брендбук и стили",
+      "## Новые анимации",
+      "## Проверка перед публикацией"
+    ],
+    "dependencies": [],
+    "review": [
+      "Копируй, меняй слова в квадратных скобках и отправляй в Claude Code. Запускать Claude Code удобнее из папки студии: `cd ~/ReelsStudio && claude`.",
+      "1. **Видео** кладёшь в `~/ReelsStudio/projects/[название]/src/`."
+    ],
+    "sha256": "c2c029aa24b1f933507cb62ee53c690d5f44e3c18a269b5ddf1cfb0f7aee35f5"
+  },
+  "vendor/reels-claude-kit/01-SETUP-for-Claude.md": {
+    "lines": 347,
+    "sections": [
+      "# Установка монтажной студии для Reels — инструкция для Claude",
+      "## Для Claude: как вести установку",
+      "## Что будет установлено",
+      "## Шаг 0. Разведка",
+      "## Шаг 1. Xcode Command Line Tools",
+      "## Шаг 2. Homebrew",
+      "## Шаг 3. Базовые программы",
+      "## Шаг 4. Рабочая папка",
+      "## Шаг 5. Python-библиотеки",
+      "## Шаг 6. Whisper (расшифровка речи)",
+      "## Шаг 7. HyperFrames, GSAP и Playwright",
+      "## Шаг 8. Remotion",
+      "## Шаг 9. Навыки (skills) для Claude Code",
+      "## Шаг 10. Шрифты",
+      "## Шаг 11. Итоговая проверка",
+      "# Проверка монтажной студии Reels. Запуск: ~/ReelsStudio/check-setup.sh",
+      "## Шаг 12. Итог для человека",
+      "## Если что-то пошло не так"
+    ],
+    "dependencies": [
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js",
+      "json",
+      "numpy"
+    ],
+    "review": [
+      "1. **Где ты работаешь.** Эта инструкция рассчитана на **Claude Code на Mac пользователя** (в терминале или во вкладке Code приложения Claude). Если ты в обычном чате и команды выполняются в облаке, а не на Mac, остановись. Объясни, что так на компьютер ничего не установится, и дай ссылку на установку Claude Code: https://code.claude.com/docs/en/setup",
+      "| Xcode Command Line Tools | компилятор и `swift`; нужен Homebrew и скрипту вырезания человека из кадра (Apple Vision) | https://developer.apple.com/xcode/resources/ |",
+      "| Homebrew | установщик программ для Mac | https://brew.sh |",
+      "| FFmpeg (+ ffprobe) | резка, склейка, звук, громкость −14 LUFS, экспорт H.264 для Reels | https://ffmpeg.org |",
+      "| Node.js 22+ | движок для HyperFrames, Remotion, Playwright | https://nodejs.org |",
+      "| Python 3.12 + numpy, Pillow, fontTools | скрипты графики, пиксель-арта, звуковых эффектов, проверки шрифтов | https://www.python.org |",
+      "| Whisper (OpenAI) | расшифровка речи с таймкодами каждого слова → субтитры | https://github.com/openai/whisper |",
+      "| HyperFrames | рендер анимаций из HTML в MP4 (основа библиотеки анимаций) | https://github.com/heygen-com/hyperframes · https://hyperframes.heygen.com |",
+      "| GSAP | анимации внутри сцен | https://gsap.com |",
+      "| Playwright + Chromium | покадровый рендер сцен библиотеки | https://playwright.dev |",
+      "| Remotion | второй движок видео из кода (React) | https://www.remotion.dev |",
+      "| Skills CLI | установка навыков (skills) для Claude Code | https://github.com/vercel-labs/skills · https://skills.sh |",
+      "| Навыки HyperFrames, GSAP, Remotion | учат Claude правильно писать сцены под эти движки | https://github.com/heygen-com/hyperframes · https://github.com/greensock/gsap-skills · https://www.remotion.dev/docs/ai/skills |",
+      "| Шрифты Inter и Pixelify Sans | бесплатные, с кириллицей | https://rsms.me/inter · https://fonts.google.com/specimen/Pixelify+Sans |",
+      "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"",
+      "grep -q 'brew shellenv' ~/.zprofile 2>/dev/null || echo \"eval \\\"\\$($BREW shellenv)\\\"\" >> ~/.zprofile",
+      "Вся студия лежит в одной папке `~/ReelsStudio`:",
+      "mkdir -p ~/ReelsStudio/{projects,tools,fonts,remotion,brand,assets/sfx,assets/music,assets/footage}",
+      "python3.12 -m venv ~/ReelsStudio/.venv",
+      "~/ReelsStudio/.venv/bin/pip install -U pip numpy pillow fonttools",
+      "~/ReelsStudio/.venv/bin/python -c \"import numpy, PIL, fontTools; print('python-библиотеки ок')\"",
+      "Дальше все Python-скрипты студии запускай через `~/ReelsStudio/.venv/bin/python`.",
+      "Тест на русском. Первый запуск скачает модель `turbo` (≈ 1,5 ГБ в `~/.cache/whisper`), предупреди человека, что это займёт время:",
+      "cd ~/ReelsStudio/tools",
+      "cd ~/ReelsStudio/tools",
+      "**7.3. Тестовый рендер.** Создай файл `~/ReelsStudio/tools/hf-test/index.html`:",
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>",
+      "cd ~/ReelsStudio/tools/hf-test",
+      "cd ~/ReelsStudio/remotion",
+      "Скажи человеку про лицензию: Remotion бесплатен для частных лиц и компаний до 3 человек, бо́льшим компаниям нужна платная лицензия (https://www.remotion.dev/license).",
+      "Навыки появятся в `~/.claude/skills`. Скажи человеку, что Claude Code увидит их **после перезапуска** (выйти `/exit` и снова запустить `claude`).",
+      "Если какой-то из пакетов не найден, скачай шрифт с Google Fonts (https://fonts.google.com/specimen/Inter, https://fonts.google.com/specimen/Pixelify+Sans) и установи в `~/Library/Fonts`. Копии файлов `.ttf` положи в `~/ReelsStudio/fonts`, чтобы подключать их в сценах через `@font-face`.",
+      "**SF Pro** (шрифт Apple) сам не скачивай. Спроси человека, нужен ли он. Он бесплатно скачивается на https://developer.apple.com/fonts/, но по лицензии Apple его можно использовать только для макетов под платформы Apple. Для роликов на продажу или для клиентов безопаснее Inter.",
+      "Создай файл `~/ReelsStudio/check-setup.sh` с содержимым ниже, сделай исполняемым и запусти:",
+      "chmod +x ~/ReelsStudio/check-setup.sh && ~/ReelsStudio/check-setup.sh",
+      "# Проверка монтажной студии Reels. Запуск: ~/ReelsStudio/check-setup.sh",
+      "row \"Homebrew\"             \"brew --version\"                                   \"https://brew.sh\"",
+      "- Студия лежит в папке `~/ReelsStudio`. Проверить её в любой момент: `~/ReelsStudio/check-setup.sh`.",
+      "- Первый ролик можно начать так: положи видео в `~/ReelsStudio/projects/первый-ролик/` и напиши Claude: «Смонтируй Reels из этого видео: расшифруй речь, вырежи паузы, добавь субтитры по словам».",
+      "| `EACCES` / `permission denied` при `npm install -g` | не использовать `sudo`. В этой инструкции глобальные пакеты не нужны: всё ставится через `npx` или в `~/ReelsStudio/tools` |",
+      "| HyperFrames не рендерит, ошибка про Chrome | повторить рендер: HyperFrames докачивает свой Chrome в `~/.cache/hyperframes` |",
+      "| `externally-managed-environment` при `pip install` | ставить только в окружение студии: `~/ReelsStudio/.venv/bin/pip install …` |"
+    ],
+    "sha256": "aced7d0f9ff34eb59d14ab366d00c646b54fc71fd55633a878949ceb235ce07c"
+  },
+  "vendor/reels-claude-kit/00-README.md": {
+    "lines": 82,
+    "sections": [
+      "# Монтаж Reels в Claude — стартовый набор",
+      "## Что нужно",
+      "## Шаг 1. Установи Claude Code",
+      "## Шаг 2. Запусти Claude Code в папке студии",
+      "## Шаг 3. Отдай Claude инструкцию",
+      "## Шаг 4. Навыки, брендбук, первый ролик",
+      "## Что внутри набора",
+      "## Проверить студию в любой момент",
+      "## Если застрял"
+    ],
+    "dependencies": [],
+    "review": [
+      "curl -fsSL https://claude.ai/install.sh | bash",
+      "Официальная инструкция: https://code.claude.com/docs/en/setup",
+      "> Можно и через приложение Claude для Mac (https://claude.ai/download), вкладка **Code**. Главное — это должен быть именно **Claude Code**, а не обычный чат: только он умеет ставить программы на твой компьютер.",
+      "mkdir -p ~/ReelsStudio && cd ~/ReelsStudio && claude",
+      "~/ReelsStudio/check-setup.sh"
+    ],
+    "sha256": "f9b2f1a784ee5fa01587ba6450639834fd468a9caa2a73f5e9ad9505ce3a2d6b"
+  },
+  "vendor/reels-claude-kit/LINKS.md": {
+    "lines": 47,
+    "sections": [
+      "# Ссылки: всё, что стоит в студии",
+      "## Claude",
+      "## Основа",
+      "## Видео и звук",
+      "## Речь и субтитры",
+      "## Навыки для Claude Code",
+      "## Шрифты"
+    ],
+    "dependencies": [],
+    "review": [
+      "- Приложение Claude для Mac и Windows — https://claude.ai/download",
+      "- Claude Code, установка — https://code.claude.com/docs/en/setup",
+      "- Как добавить свой навык (skill) в Claude — https://support.claude.com/en/articles/12512180",
+      "- Homebrew — установщик программ для Mac — https://brew.sh",
+      "- Xcode Command Line Tools — https://developer.apple.com/xcode/resources/",
+      "- Node.js — https://nodejs.org",
+      "- Python — https://www.python.org",
+      "- FFmpeg — резка, склейка, звук, экспорт — https://ffmpeg.org",
+      "- HyperFrames — видео из HTML, рендер в MP4 — https://github.com/heygen-com/hyperframes",
+      "  - документация и каталог блоков — https://hyperframes.heygen.com",
+      "- GSAP — анимации — https://gsap.com",
+      "  - навыки GSAP для Claude — https://github.com/greensock/gsap-skills",
+      "- Playwright — управляемый браузер для покадрового рендера — https://playwright.dev",
+      "- Remotion — видео из кода на React — https://www.remotion.dev",
+      "  - навыки Remotion для Claude — https://www.remotion.dev/docs/ai/skills",
+      "  - лицензия (бесплатно для частных лиц и команд до 3 человек) — https://www.remotion.dev/license",
+      "- Whisper — расшифровка речи с таймкодами слов — https://github.com/openai/whisper",
+      "- Skills CLI — установка навыков одной командой — https://github.com/vercel-labs/skills",
+      "- Каталог навыков — https://skills.sh",
+      "- reanimate — повтор анимаций по кадрам (MIT) — https://github.com/NiazMorshed2007/reanimate",
+      "- Bun — нужен для reanimate — https://bun.sh",
+      "- Inter — https://rsms.me/inter",
+      "- Pixelify Sans — https://fonts.google.com/specimen/Pixelify+Sans",
+      "- Unbounded — акцентный шрифт с кириллицей — https://fonts.google.com/specimen/Unbounded",
+      "- Manrope — https://fonts.google.com/specimen/Manrope",
+      "- SF Pro (Apple; лицензия только для макетов под платформы Apple) — https://developer.apple.com/fonts/"
+    ],
+    "sha256": "72bd2cdfd4515d7839813ff07949ef47e26f27d695916e0bb861573eaabc7cda"
+  },
+  "vendor/reels-claude-kit/03-BRANDBOOK-for-Claude.md": {
+    "lines": 129,
+    "sections": [
+      "# Брендбук для монтажа — инструкция для Claude",
+      "## Для Claude: цель",
+      "## Как вести разговор",
+      "## Шаг 1. Подготовка",
+      "## Шаг 2. Кто ты (раздел 1)",
+      "## Шаг 3. Цвета (раздел 2)",
+      "## Шаг 4. Шрифты (раздел 3)",
+      "## Шаг 5. Субтитры (раздел 4)",
+      "## Шаг 6. Монтаж, звук, начало и конец (разделы 5–7)",
+      "## Шаг 7. Заполнить файлы и показать карточку",
+      "## Шаг 8. Проверка на настоящей сцене",
+      "## Шаг 9. Навык `my-brand`",
+      "# Мой брендбук",
+      "## Шаг 10. Итог"
+    ],
+    "dependencies": [
+      "brand.css"
+    ],
+    "review": [
+      "Собрать брендбук человека в `~/ReelsStudio/brand/`:",
+      "Плюс навык `my-brand` в `~/.claude/skills/my-brand/`, чтобы Claude читал брендбук перед каждым монтажом.",
+      "Навык `reels-animation-library` уже умеет брать брендбук из `~/ReelsStudio/brand/` (раздел «Brand book first»).",
+      "mkdir -p ~/ReelsStudio/brand ~/ReelsStudio/fonts ~/ReelsStudio/assets/sfx",
+      "cp -n brand-template/BRAND.md brand-template/brand.css brand-template/preview.html brand-template/shot.mjs ~/ReelsStudio/brand/",
+      "ls ~/ReelsStudio/brand",
+      "1. Человек прислал логотип, обложку или скриншоты профиля — вытащи 5–6 главных цветов (Python + Pillow из `~/ReelsStudio/.venv`: уменьши картинку и посчитай частые цвета, отбрось почти белые/чёрные).",
+      "- Если человек даёт свой файл шрифта: положи в `~/ReelsStudio/fonts/`, **проверь кириллицу** (fontTools: в `cmap` есть `0x0410–0x044F` и `0x0401/0x0451`) и спроси про лицензию. Без кириллицы шрифт не годится для русских субтитров — скажи об этом.",
+      "- Стиль по умолчанию: коротко опиши 3 стиля из навыка `reels-animation-library` (`styles/styles.json`) и предложи открыть галерею `~/.claude/skills/reels-animation-library/library/index.html`, чтобы выбрать 3–5 любимых анимаций.",
+      "- Звук: посмотри, что лежит в `~/ReelsStudio/assets/sfx` (`ls`). Если файлы есть — сопоставь их с ролями из таблицы (клик, поп, вуш, райзер…), послушать можно через `afplay файл`. Если нет — оставь роли пустыми и скажи, что эффекты можно добавить позже. Музыку по умолчанию предлагай добавлять в самом Instagram.",
+      "1. Заполни `~/ReelsStudio/brand/BRAND.md`: замени все `{{…}}`. Ничего не выдумывай за человека: неизвестное — «на усмотрение Claude».",
+      "2. Заполни `~/ReelsStudio/brand/brand.css` теми же значениями (цвета, шрифты, субтитры; `--text-transform: lowercase`, если «всё строчными»).",
+      "cd ~/ReelsStudio/brand && node shot.mjs . brand-card.png \"Имя или название\" \"@ник\" \"тема блога\"",
+      "L=~/.claude/skills/reels-animation-library/library",
+      "P=~/ReelsStudio/projects/brand-test && mkdir -p $P",
+      "  cp ~/ReelsStudio/brand/brand.css $P/$s/",
+      "  node ~/.claude/skills/reels-animation-library/tools/render.mjs $P/$s $P/$s.mp4",
+      "Создай `~/.claude/skills/my-brand/SKILL.md`:",
+      "Перед любой работой с видео или графикой прочитай `~/ReelsStudio/brand/BRAND.md` и применяй его.",
+      "CSS-переменные бренда — `~/ReelsStudio/brand/brand.css`: подключай в сцены после `shared/apple.css`.",
+      "Карточка бренда для сверки — `~/ReelsStudio/brand/brand-card.png`.",
+      "Если пользователь просит изменить стиль «навсегда», обнови BRAND.md и brand.css, пересними карточку (`node ~/ReelsStudio/brand/shot.mjs`) и скажи, что изменилось.",
+      "- ✓ брендбук лежит в `~/ReelsStudio/brand/` (можно открыть `BRAND.md` и править руками);"
+    ],
+    "sha256": "5fd901fdd2fa411763ae26ea8c0c0c97723dfe62129730af971d839e522fe744"
+  },
+  "vendor/reels-claude-kit/brand-template/preview.html": {
+    "lines": 76,
+    "sections": [],
+    "dependencies": [
+      "brand.css"
+    ],
+    "review": [],
+    "sha256": "8849954466474401ca5f8f5cce1d4c708a33977b3986a8c27af0f45700b5cde0"
+  },
+  "vendor/reels-claude-kit/brand-template/BRAND.md": {
+    "lines": 103,
+    "sections": [
+      "# Брендбук: {{НАЗВАНИЕ}}",
+      "## 1. Кто я",
+      "## 2. Цвета",
+      "## 3. Шрифты (только с кириллицей)",
+      "## 4. Субтитры",
+      "## 5. Камера и монтаж",
+      "## 6. Звук",
+      "## 7. Начало и конец",
+      "## 8. Правила",
+      "## 9. Примеры, которые мне нравятся"
+    ],
+    "dependencies": [],
+    "review": [
+      "| Основной (субтитры, интерфейс) | {{Inter / системный SF Pro на Mac}} | {{500–700}} | {{~/ReelsStudio/fonts/…}} |",
+      "- Звуковые эффекты из `~/ReelsStudio/assets/sfx`:"
+    ],
+    "sha256": "cd5c8502658ec306ef701ed32a2f695ca284856a46e5b1b35991dc043d89d834"
+  },
+  "vendor/reels-claude-kit/brand-template/brand.css": {
+    "lines": 55,
+    "sections": [],
+    "dependencies": [
+      "brand.css"
+    ],
+    "review": [
+      "/* Шрифты: положи файлы в ~/ReelsStudio/fonts и укажи путь относительно сцены,"
+    ],
+    "sha256": "1ae09eb45570921bb5d95550be24cf1d861625ec98423f2fcd058b75b1ab89c5"
+  },
+  "vendor/reels-claude-kit/brand-template/shot.mjs": {
+    "lines": 22,
+    "sections": [],
+    "dependencies": [
+      "os",
+      "path"
+    ],
+    "review": [
+      "// Usage: node shot.mjs [brand-dir=~/ReelsStudio/brand] [out=brand-dir/brand-card.png] [name] [handle] [topic]"
+    ],
+    "sha256": "34d9ba29bffb2657b0f182beddb7fb7386a28dc243a311b3b550b5f6401c513f"
+  },
+  "vendor/reels-claude-kit/skills/reanimate/SKILL.md": {
+    "lines": 67,
+    "sections": [
+      "# reanimate (wrapper for Reels work)",
+      "## 0. Get the scripts (every session)",
+      "## What \"done\" means",
+      "## Workflow",
+      "## Animation library (this is how animations are \"remembered\")",
+      "## Pitfalls"
+    ],
+    "dependencies": [
+      "a",
+      "first",
+      "the"
+    ],
+    "review": [
+      "Based on the open-source skill https://github.com/NiazMorshed2007/reanimate (MIT, by Niaz Morshed). This wrapper fetches its scripts and reference docs at runtime and adds an animation library so cloned animations can be reused in later videos.",
+      "[ -d /tmp/reanimate ] || git clone --depth 1 https://github.com/NiazMorshed2007/reanimate /tmp/reanimate",
+      "If reels-animation-library is not installed, keep the library in `~/ReelsStudio/library-extra/` with the same layout. Before cloning something new, check the catalog: if a matching animation already exists, reuse or adapt it instead of cloning again."
+    ],
+    "sha256": "8cc28eb5327d4608a61fcf7779ba1ecb008e7f0ec03a7787383c97c588a15b5a"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/SKILL.md": {
+    "lines": 147,
+    "sections": [
+      "# Reels animation library",
+      "## Where things are",
+      "## Brand book first",
+      "## Catalog",
+      "## Ready-made video styles",
+      "## Editing a talking-head Reel (the usual job)",
+      "## Picking animations",
+      "## Customising a scene",
+      "## Rendering a scene",
+      "## Adding new animations to the library",
+      "## Saving a new style"
+    ],
+    "dependencies": [
+      "assets/",
+      "brand.css",
+      "the"
+    ],
+    "review": [
+      "`SKILL_DIR` is the folder this SKILL.md is in (in Claude Code usually `~/.claude/skills/reels-animation-library`). If unsure, find it: `find ~ /mnt -path '*reels-animation-library/library/catalog.json' 2>/dev/null | head -1`.",
+      "The user's studio (set up by `01-SETUP-for-Claude.md`) is `~/ReelsStudio`:",
+      "If something is missing (no `~/ReelsStudio`, no ffmpeg, no Playwright), say what is missing and offer to run the setup from `01-SETUP-for-Claude.md`. If you run in a cloud chat rather than on the user's Mac, work in the workspace and send files back; tools may need installing there.",
+      "Before building anything, look for the user's brand book: `~/ReelsStudio/brand/BRAND.md` and `~/ReelsStudio/brand/brand.css` (or a `my-brand` skill). If it exists, read it and apply it: colours, fonts, subtitle look, handle, CTA, sound, rules like \"lowercase text\" or \"max 3 words on screen\". The brand book wins over scene defaults. When a style from `styles/` is chosen, keep the style's structure (shot types, timings, animations) but take colours, fonts and handle from the brand book unless the user says \"exactly like the style\".",
+      "- Sound names in the recipes (AppleClick, Pop4, Short2, Riser5, a music track…) are files from the author's own sound pack and are not included. Treat them as roles: click on small words, louder click on key words, pop on cards/pills, whoosh on zooms and cuts, riser before a transition, camera flash, notification. Use the user's files from `~/ReelsStudio/assets/sfx` (and `brand/BRAND.md` → sound section if it maps roles to files). If there are none, build the Reel without SFX and say so. Never download sounds or music from the internet without the user's say-so; recommend adding licensed music inside Instagram.",
+      "1. **Project.** `mkdir -p ~/ReelsStudio/projects/<name>/{src,work,render}`; put the user's video in `src/`. Probe it: `ffprobe` (resolution, fps, duration, audio). Vertical 1080x1920 is the target; if the source is 4K or horizontal, scale/crop at assembly.",
+      "- **Bundled renderer:** `node SKILL_DIR/tools/render.mjs <scene-dir> out.mp4 [fps=30] [scale=1] [from] [to]`. It finds Playwright and GSAP in `~/ReelsStudio/tools` (or `REELS_TOOLS`), seeks the timeline frame by frame, so output is identical on every run.",
+      "Save into `SKILL_DIR/library/NN-name/` (next number after the highest id) with `index.html`, `spec.md`, `notes.md`, `preview.mp4`; append an entry to `catalog.json` (id, title, type, tags, dur, what, params, use), replace the `const CAT=[…]` line in `library/index.html` with the new array, add a row to `INDEX.md` and to the Catalog table in this SKILL.md. If the skill folder is read-only (skill uploaded to claude.ai), save to `~/ReelsStudio/library-extra/` instead and tell the user how to re-pack and re-upload the skill."
+    ],
+    "sha256": "dddcc8f661a5e05edb954137cda82988b8e226cfa224562a808c55988b72e9a4"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/tools/sheet.sh": {
+    "lines": 9,
+    "sections": [
+      "# Contact sheet of a video for a quick visual check: 24 frames in a 12x2 grid.",
+      "# Usage: sheet.sh <video.mp4> [out.png]"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "8e2d11798b3ecf1a584ab1b971514d83c2a43f2d89a9782ff83c55d0349da684"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/tools/render.mjs": {
+    "lines": 60,
+    "sections": [],
+    "dependencies": [
+      "a",
+      "fs",
+      "os",
+      "path"
+    ],
+    "review": [
+      "// (default ~/ReelsStudio/tools, see 01-SETUP), then next to this script, then globally."
+    ],
+    "sha256": "f9f99673b77360c55785fffd68b9e20165a9e3fef9987d755234d790a35d3304"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/index.html": {
+    "lines": 43,
+    "sections": [],
+    "dependencies": [],
+    "review": [],
+    "sha256": "8a8420f6e6c60c320dd9e1af26ea531210f6d95e9704f17c475bd15bd0581829"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/INDEX.md": {
+    "lines": 54,
+    "sections": [
+      "# Библиотека анимаций (Apple-стиль)",
+      "## Стили роликов (целиком)",
+      "## Общие правила стиля"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "c43bbe18f1ec0616dc889b50472964f54c38197bee2fbfd4656beb66f6ab1e38"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/catalog.json": {
+    "lines": 322,
+    "sections": [],
+    "dependencies": [],
+    "review": [],
+    "sha256": "eec872c317ed824f3ef1796e68194fa2dda71ff9524131ac38463eda2514a5a4"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/styles.json": {
+    "lines": 26,
+    "sections": [],
+    "dependencies": [],
+    "review": [],
+    "sha256": "d63e6cc8701eb79bf26901541a04bc8d85eebae9fb3e1205be40e729dffec83a"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/editor-notes-lime-pixel/STYLE.md": {
+    "lines": 77,
+    "sections": [
+      "# Стиль «Заметки монтажёра»: салатовый пиксель на тёмном",
+      "## 1. Структура",
+      "## 2. Цвет",
+      "## 3. Шрифты и субтитры",
+      "## 4. Камера (зумы)",
+      "## 5. Фирменные элементы",
+      "## 6. Звук",
+      "## 7. Проверки"
+    ],
+    "dependencies": [
+      "opacity",
+      "x",
+      "y",
+      "yPercent"
+    ],
+    "review": [],
+    "sha256": "012b2e2547851136f8dfc80bb41cc856d242014cce1ed51138e2749e233ed29e"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/gastro-pixel-teal/STYLE.md": {
+    "lines": 66,
+    "sections": [
+      "# Стиль «Гастро»: пиксель + бирюза, «пополам» ↔ спикер",
+      "## 1. Структура ролика",
+      "## 2. Цвет и фон панели",
+      "## 3. Текст",
+      "## 4. Пиксельные иконки (главная фишка)",
+      "## 5. Хук (первые ~3 с)",
+      "## 6. Звук",
+      "## 7. Техника и проверки",
+      "## 8. Как работать с пользователем"
+    ],
+    "dependencies": [],
+    "review": [
+      "- Эффекты из `~/Desktop/Видео🎥/Монтаж пресеты и тд/ПакМонтажера/Звуки/SFX_MiniPack` (`code/sfx/build_sfx.py` по событиям графики):"
+    ],
+    "sha256": "b39801739426e011848980e0ee90608408282e57fae4fdb533a0a091868f7728"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/painting-teal-gold/STYLE.md": {
+    "lines": 69,
+    "sections": [
+      "# Стиль «Бирюза и золото»: Apple-минимализм со светлыми вставками",
+      "## 1. Структура",
+      "## 2. Цвет",
+      "## 3. Субтитры",
+      "## 4. Камера (зумы)",
+      "## 5. Вставки (приёмы библиотеки reels-animation-library)",
+      "## 6. Звук",
+      "## 7. Проверки"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "d86dd1edd2817420ba3e55d6b2692d152283d8dc2d0f1ddbb1643cb4f5db9b62"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/painting-teal-gold/code/cut.py.txt": {
+    "lines": 85,
+    "sections": [
+      "# кадровая сетка 30 к/с",
+      "# «вау -картины» → одно слово",
+      "# рендер: каждый кусок с микрофейдом звука 8 мс, потом склейка"
+    ],
+    "dependencies": [
+      "json"
+    ],
+    "review": [
+      "import json, pathlib, re, subprocess",
+      "log = subprocess.run([\"ffmpeg\", \"-hide_banner\", \"-i\", str(W / \"transcript/voice16k.wav\"), \"-af\", \"silencedetect=n=-40dB:d=0.25\", \"-f\", \"null\", \"-\"],",
+      "    subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-ss\", f\"{s['src0']:.4f}\", \"-i\", str(SRC), \"-t\", f\"{d:.4f}\",",
+      "subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-f\", \"concat\", \"-safe\", \"0\", \"-i\", str(W / \"seg/list.txt\"), \"-c:v\", \"libx264\", \"-crf\", \"15\",",
+      "subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-i\", str(W / \"hf/assets/base.mp4\"), \"-vn\", \"-c:a\", \"pcm_s16le\", \"-ar\", \"48000\", str(W / \"vo_cut.wav\")], check=True)"
+    ],
+    "sha256": "0e62fba4bce6af8ddc6ffc7fe6e9a2638a7e60268ccdf4368b31699ba12d58de"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/painting-teal-gold/code/build_gfx.py.txt": {
+    "lines": 406,
+    "sections": [
+      "# ────────── вставки (времена) ──────────",
+      "# ────────── субтитры ──────────",
+      "# (мелкие слова, крупные слова, конец группы, верх блока). Слова берутся из дорожки по порядку, начиная с курсора.",
+      "# ────────── камера ──────────",
+      "# ────────── вставки ──────────",
+      "# HK: хук — иконки по бокам от субтитров, с сиянием и покачиванием",
+      "# I1: «всего за 20 минут»",
+      "# B2: облачко «Заказ ваш» на груди",
+      "# I2: айфон — иконки сложных приложений гаснут, снизу выезжает карточка «Скачивать не нужно»",
+      "# IC4: иконка-инструмент у плеча",
+      "# I3: переписка — колонка (заголовок → сообщение → фото), при фото колонка уезжает вверх; всё в зоне Z1",
+      "# I4: окно нейросети",
+      "# I5: было / стало",
+      "# V1: «оживляю его в интерьере, шлю заказчику» — один кусок оживлённого видео, 6–8 с исходника (замедлено в 1.12 раза)",
+      "# I6: отправлено → «Аванс получен»",
+      "# B11: кнопка «Заказ мой»",
+      "# I7: концовка «в описании»",
+      "# ────────── вспышки, затемнение под субтитрами ──────────"
+    ],
+    "dependencies": [
+      "CSS",
+      "build_s4",
+      "build_styles",
+      "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js",
+      "json"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "51e66d63ca08d327634d864069addb8f4f1e1eb17a88d9cf867e7c86364caf59"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/painting-teal-gold/code/sfx/mix.py.txt": {
+    "lines": 38,
+    "sections": [
+      "# голос — вариант A1 «Чистый» (выбор 2026-11-09): компрессор, затем шумодав с отслеживанием шума, экспандер в паузах, де-эссер, +2 дБ на 3.5 кГц",
+      "# громче на вставках с картинками и видео, тише на «Заказ мой»"
+    ],
+    "dependencies": [
+      "json"
+    ],
+    "review": [
+      "import json, pathlib, subprocess, sys",
+      "    r = subprocess.run([\"ffmpeg\", \"-i\", str(path), \"-t\", str(LEN), \"-vn\", \"-af\", (af + \",\" if af else \"\") + \"loudnorm=print_format=json\", \"-f\", \"null\", \"-\"],",
+      "subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-i\", video, \"-i\", str(VO), \"-i\", str(SFX), \"-i\", str(MUSIC), \"-filter_complex\", fc,"
+    ],
+    "sha256": "41f054d62c851e5ecba655b226eb9f23c68f8380d92e0d08c87f542c3b965613"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/painting-teal-gold/code/sfx/build_sfx.py.txt": {
+    "lines": 97,
+    "sections": [
+      "# тип: [(файл, дБ, выравнивание, макс. длина, срез верхов)]",
+      "# клики слов не должны складываться: если два клика ближе 0.09 с, второй сдвигаем"
+    ],
+    "dependencies": [
+      "json",
+      "numpy"
+    ],
+    "review": [
+      "Запуск: ~/Desktop/Монтаж_2026-11-05/work/.venv/bin/python work/sfx/build_sfx.py\"\"\"",
+      "import json, pathlib, subprocess, wave",
+      "    raw = subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-i\", str(PACK / rel), \"-f\", \"f32le\", \"-ac\", \"2\", \"-ar\", str(SR), \"-\"],"
+    ],
+    "sha256": "f011f6add5b6369c7a7f75536a3071d541cafd47b94b77074aad8e89ff9785c8"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/painting-teal-gold/code/review/build_styles.py.txt": {
+    "lines": 222,
+    "sections": [
+      "# ── S1 «Белый Apple»: белый/#f5f5f7, синие акценты iOS, карточки с мягкой тенью (04, 12, 17, 21, 25)",
+      "# ── S2 «Стекло»: спикер остаётся, но уходит в размытие; поверх — стеклянные панели (visionOS), как 09, 24, 25 на стекле",
+      "# ── S3 «Всё в iPhone»: каждая вставка — экран телефона на мягком градиенте (24, 31, 14)",
+      "# ── S4 «Бирюза и золото»: Apple-минимализм, но акцент взят из картины — бирюза и золото (05, 09, 12, 15)"
+    ],
+    "dependencies": [
+      "json"
+    ],
+    "review": [
+      "import json, pathlib, re, subprocess, sys",
+      "            subprocess.run([CHROME, \"--headless=new\", \"--hide-scrollbars\", \"--force-device-scale-factor=1\", \"--window-size=1080,1920\",",
+      "            subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-i\", str(png), \"-vf\", \"scale=540:960\", \"-q:v\", \"3\", str(OUT / f\"{name}.jpg\")], check=True)"
+    ],
+    "sha256": "b2696dca8c889e891cd308c77fcb3179cd6bff03c229a1da0c57e4a827424058"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/painting-teal-gold/code/review/build_s4.py.txt": {
+    "lines": 267,
+    "sections": [],
+    "dependencies": [
+      "CSS",
+      "build_styles",
+      "json"
+    ],
+    "review": [
+      "import json, pathlib, subprocess, sys",
+      "            subprocess.run([CHROME, \"--headless=new\", \"--hide-scrollbars\", \"--force-device-scale-factor=1\", \"--window-size=1080,1920\",",
+      "            subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-i\", str(png), \"-vf\", \"scale=540:960\", \"-q:v\", \"3\", str(ROOT / \"frames4\" / f\"{name}.jpg\")], check=True)"
+    ],
+    "sha256": "b9d544d22b388b4662506a24ca22acd5d974c5772c7ad0ef7f566524ff5c6a59"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/gastro-pixel-teal/code/subs.py.txt": {
+    "lines": 73,
+    "sections": [
+      "# «из‑под», «во‑первых», «из‑за» — склеить в одно слово"
+    ],
+    "dependencies": [
+      "json"
+    ],
+    "review": [],
+    "sha256": "721878087720f8ecadafa7cba32a165323e0b23fdaf76e2e4a95b7b451aec82b"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/gastro-pixel-teal/code/render_hooks.sh.txt": {
+    "lines": 14,
+    "sections": [
+      "# Превью хуков: сборка → рендер 0–3.2 с → эффекты → сведение (голос без обработки). Запуск: zsh work/render_hooks.sh D E F"
+    ],
+    "dependencies": [],
+    "review": [
+      "cd ~/Desktop/МонтажГастро/work",
+      "PY=~/Desktop/Монтаж_2026-11-05/work/.venv/bin/python"
+    ],
+    "sha256": "97c14e62e1026bd0fc48e15049011c0e7f8edb19455fd4fbc3ab2f516fc87dbd"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/gastro-pixel-teal/code/hook_big.py.txt": {
+    "lines": 186,
+    "sections": [],
+    "dependencies": [
+      "BoundsPen",
+      "TTFont",
+      "fontTools.pens.boundsPen",
+      "fontTools.ttLib",
+      "pathlib"
+    ],
+    "review": [],
+    "sha256": "1c202e3f08d7aad9465789f822a78408f029acb89e20a3798ef800e3eed5a819"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/gastro-pixel-teal/code/build_gfx.py.txt": {
+    "lines": 520,
+    "sections": [
+      "# ────────── подача по секциям (границы — склейки пользователя) ──────────",
+      "# ────────── пиксельные спрайты ──────────",
+      "# ────────── плашки-списки ──────────",
+      "# ── S1: корова → бутылка + риски → пачка MILK + витамины",
+      "# ── S2: пачка, вокруг микробы — на «нет» исчезают; плашки",
+      "# ── S3: рыба с ферм → микроб + «не паразиты, а кишечные инфекции»",
+      "# ── S4: фермер с вопросом + вопросы списком",
+      "# ────────── видео: сдвиг в «пополам», наезды и удары-зумы во весь экран ──────────",
+      "# Только set/fromTo с явными значениями: рендер считает кадры параллельно, «to» от текущего состояния давал дрожание.",
+      "# ────────── субтитры в «пополам»: 1–2 слова на стыке ──────────",
+      "# ────────── хук: «никогда» огромное за спиной спикера, «не ешьте / фермерские продукты» спереди + пиксельная морковка ──────────",
+      "# ────────── сложные субтитры на спикере (две строки, ключевое крупно, капсула) ──────────",
+      "# ────────── маленькие пиксельные иконки на спикере ──────────",
+      "# «чётко и строго»: галочка рисуется по пикселю"
+    ],
+    "dependencies": [
+      "CSS",
+      "build_s4",
+      "hook_big",
+      "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js",
+      "json"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "d6591f9324bfdcd65baaffd50cf730dd44ce759385a780d1d941be99b68f5846"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/gastro-pixel-teal/code/build_s4.py.txt": {
+    "lines": 267,
+    "sections": [],
+    "dependencies": [
+      "CSS",
+      "build_styles",
+      "json"
+    ],
+    "review": [
+      "import json, pathlib, subprocess, sys",
+      "            subprocess.run([CHROME, \"--headless=new\", \"--hide-scrollbars\", \"--force-device-scale-factor=1\", \"--window-size=1080,1920\",",
+      "            subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-i\", str(png), \"-vf\", \"scale=540:960\", \"-q:v\", \"3\", str(ROOT / \"frames4\" / f\"{name}.jpg\")], check=True)"
+    ],
+    "sha256": "b9d544d22b388b4662506a24ca22acd5d974c5772c7ad0ef7f566524ff5c6a59"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/gastro-pixel-teal/code/sfx/mix.py.txt": {
+    "lines": 23,
+    "sections": [],
+    "dependencies": [
+      "json"
+    ],
+    "review": [
+      "import json, pathlib, subprocess, sys",
+      "    r = subprocess.run([\"ffmpeg\", \"-i\", str(path), \"-t\", str(LEN), \"-vn\", \"-af\", (af + \",\" if af else \"\") + \"loudnorm=print_format=json\", \"-f\", \"null\", \"-\"],",
+      "subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-i\", video, \"-i\", str(VO), \"-i\", str(SFX), \"-filter_complex\", fc, \"-map\", \"0:v\", \"-map\", \"[a]\","
+    ],
+    "sha256": "a2c4dde1217add2fc2509a05073c50c6b9c48292a2d219de25cee73d7e9a980d"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/gastro-pixel-teal/code/sfx/build_sfx.py.txt": {
+    "lines": 113,
+    "sections": [
+      "# AppleClick5 (просьба 2026-11-11: «надоедает»): не чаще раза в C5_GAP с, громкость по кругу C5_DB",
+      "# тип: [(файл, дБ, выравнивание, макс. длина, срез верхов)]",
+      "# клики слов не должны складываться: если два клика ближе 0.09 с, второй сдвигаем",
+      "# AppleClick5 реже: если с прошлого прошло меньше C5_GAP с — слово появляется без звука; громкость чередуется"
+    ],
+    "dependencies": [
+      "json",
+      "numpy"
+    ],
+    "review": [
+      "Запуск: ~/Desktop/Монтаж_2026-11-05/work/.venv/bin/python work/sfx/build_sfx.py\"\"\"",
+      "import json, pathlib, subprocess, wave",
+      "    raw = subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-i\", str(PACK / rel), \"-f\", \"f32le\", \"-ac\", \"2\", \"-ar\", str(SR), \"-\"],"
+    ],
+    "sha256": "50fa2ed4746dc635b2b0e744b12d861deff4430ed96205b597f3318e269e42c0"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/gastro-pixel-teal/code/matte/seg.swift.txt": {
+    "lines": 24,
+    "sections": [],
+    "dependencies": [
+      "AppKit",
+      "CoreImage",
+      "Foundation",
+      "Vision"
+    ],
+    "review": [],
+    "sha256": "18f1a4fd7b7033ea3d1d663b528276219193c997ebf213c115865dd54cd9735c"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/gastro-pixel-teal/code/pixel/pix.py.txt": {
+    "lines": 412,
+    "sections": [
+      "# ── спрайты ────────────────────────────────────────────────────────────────"
+    ],
+    "dependencies": [
+      "math",
+      "numpy",
+      "внутри"
+    ],
+    "review": [],
+    "sha256": "69a9eea8ce00e313b995dc2e30ffa29abe42743658e2319fc2f7518915e9ac22"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/gastro-pixel-teal/code/pixel/export.py.txt": {
+    "lines": 21,
+    "sections": [],
+    "dependencies": [
+      "Image",
+      "PIL",
+      "SPRITES",
+      "json",
+      "numpy",
+      "pix"
+    ],
+    "review": [],
+    "sha256": "9915be06f2040f77ede799496b7a8d9f781a165812734fc53d21866e85e3fb2f"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/gastro-pixel-teal/code/check/jit.py.txt": {
+    "lines": 13,
+    "sections": [],
+    "dependencies": [
+      "subprocess"
+    ],
+    "review": [
+      "import subprocess, sys, numpy as np",
+      "raw = subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-ss\", str(a), \"-t\", str(b - a), \"-i\", f, \"-vf\", f\"{crop}scale=90:160,format=gray\", \"-f\", \"rawvideo\", \"-\"], capture_output=True).stdout"
+    ],
+    "sha256": "a123eb00c725a5da36ed983d3ae0a44467ded4993ed7e1595867ca0cc0d842ae"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/editor-notes-lime-pixel/code/build_gfx.py.txt": {
+    "lines": 546,
+    "sections": [
+      "# 1. Титул (выбран T5: композиция T4 на тёмном пиксельном фоне T1): капсула серии, ПРАВИЛО, «3» собирается из кубиков, СЕКУНД",
+      "# тройка плавно собирается сразу со входа во вставку, иконки появляются вместе с ней; фраза — раньше слов дорожки",
+      "# солнечный блик проходит по словам (как по красной фразе в прошлом ролике): после появления и ещё раз под конец",
+      "# 1б. Таймер на фильмах: считает длину текущего плана, на склейке сбрасывается, прошлый план уходит капсулой «2.9 с»",
+      "# 1в. Выбраны V1 и I2 (раунд 2: V4a, V4b, I4): тёмный пиксель → «ЗРИТЕЛЬ» с трясущимся попкорном, из которого сыплются зёрна,",
+      "#     «не успевает ЗАСКУЧАТЬ» (красным) с зевающим смайликом → светлый пиксель «остаётся ПОГРУЖЁННЫМ в историю»",
+      "# попкорн всю вставку: пачка покачивается, зёрна переваливаются через край и падают вниз (за текстом)",
+      "# 2. Смена A — экран пополам (выбран S2): мой кадр за рулём уменьшается из полного экрана в нижнее окно, сверху на тёмном",
+      "#    пиксельном фоне играет ролик в плеере; весь текст в одной точке посередине экрана. Смена B — светлый фон, кадры/ракурсы.",
+      "# старт совпадает с зумом предыдущего кадра (1.33 вокруг лица), дальше плавно в окно 1000×700 у низа экрана",
+      "# окно — тёмный фон с вырезом поверх видео: clip-path рендерер к видео не применяет (на снимках он есть, в файле — нет)",
+      "#   B: «меняй почаще» + КАДРЫ (три карточки-кадра веером) → РАКУРСЫ (карточки поворачиваются под разными углами)",
+      "# 2б. «Чередуя планы» (выбран P2): три карточки с видео одного фильма стоят сразу, без анимации; подписи планов",
+      "# 3. Субтитры — по брендбуку: SF Pro 58 px белым, акцент NeutralFace салатовым со свечением (≥2× мелкого),",
+      "#    верх блока на 860 px, всё по центру, слова поднимаются по одному; акцент не в каждой фразе. Анимации акцента:",
+      "#    A — буквы из-под маски, B — фокус из размытия, C — буквы слетаются, W — слова по одному.",
+      "# 4. Зумы на кадрах со спикером (по правилу: общий 100% / крупный ~130%, плавный наезд после смены; точка — центр лица, Vision)",
+      "# 4б. Медленное движение на вставках до 24.7 с: кадр и субтитры масштабируются вместе (центр кадра), направление чередуется",
+      "# 5. Вспышки на стыках — всего 4 на ролик: зеркало → титул, титул → фильм, сфера → кадр за рулём, карточки → «это реально работает»",
+      "# вырезка паузы: времена клипов и анимаций переводим в время ролика"
+    ],
+    "dependencies": [
+      "LIME",
+      "assets/",
+      "assets/drive_split.mp4",
+      "assets/mirror_play.mp4",
+      "assets/th",
+      "brand",
+      "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js",
+      "icon",
+      "json",
+      "pixel"
+    ],
+    "review": [
+      "NOISE = (\"url(\\\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E\"",
+      "MASK = f\"url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'%3E%3Cpath fill-rule='evenodd' d='{HOLE}'/%3E%3C/svg%3E&quot;)\"",
+      "    <script src=\"https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "f26607ae193c84dde609824b4be4194c83ee3437d4693180991b14bc7f300fe5"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/editor-notes-lime-pixel/code/assemble.py.txt": {
+    "lines": 87,
+    "sections": [
+      "# B-roll: (начало и конец по дорожке, файл, откуда в файле) — кадры фильмов взяты с начала плана (поиск склеек)",
+      "# вырезка паузы: всё сдвигается по m(); планы фильма и B-roll просто короче, синхрон-дубли держат свою карту времени",
+      "# стыки ровно встык: каждый кусок заканчивается там, где начинается следующий",
+      "# клип за рулём для экрана пополам: те же приёмы растяжения по словам, цельным файлом"
+    ],
+    "dependencies": [
+      "json"
+    ],
+    "review": [
+      "import json, os, pathlib, subprocess",
+      "        subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", *inp, \"-loop\", \"1\", \"-i\", str(WORK / \"templates/edge_mask.png\"), \"-an\",",
+      "                        str(out)], check=True, stdin=subprocess.DEVNULL)",
+      "        subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", *inp, \"-an\", \"-vf\", vf, \"-frames:v\", frames,",
+      "                       check=True, stdin=subprocess.DEVNULL)",
+      "subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-f\", \"concat\", \"-safe\", \"0\", \"-i\", str(seg / \"list.txt\"), \"-i\", str(VO),",
+      "                \"-t\", str(VO_LEN), str(WORK / \"draft.mp4\")], check=True, stdin=subprocess.DEVNULL)",
+      "    subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-ss\", f\"{y0:.3f}\", \"-t\", f\"{y1 - y0 + .3:.3f}\", \"-i\", str(SRC[ex[\"src\"]]), \"-an\", \"-vf\",",
+      "                    \"-c:v\", \"libx264\", \"-crf\", \"17\", \"-preset\", \"fast\", \"-pix_fmt\", \"yuv420p\", str(out)], check=True, stdin=subprocess.DEVNULL)",
+      "subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-f\", \"concat\", \"-safe\", \"0\", \"-i\", str(seg / \"ex.txt\"), \"-c\", \"copy\", str(WORK / \"hf/assets/drive_split.mp4\")],",
+      "               check=True, stdin=subprocess.DEVNULL)"
+    ],
+    "sha256": "98ec10e89641626fb3415be5de8e91abb1af89393f29d7b996a0cf8b58c48821"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/editor-notes-lime-pixel/code/music/music_dynamics.py.txt": {
+    "lines": 58,
+    "sections": [
+      "# громче: титул, фильмы, попкорн, фильм 2, экран пополам, кадры/ракурсы, три плана",
+      "# тише с эхом: «в шоке», «3–5 секунд», «досматривали до конца», «это реально работает»",
+      "# эхо: последние 0.5 с перед провалом уходят в повторы и звучат в тишине провала"
+    ],
+    "dependencies": [
+      "json",
+      "numpy"
+    ],
+    "review": [
+      "import json, pathlib, subprocess, sys, wave",
+      "    raw = subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-i\", str(path), \"-f\", \"f32le\", \"-ac\", \"2\", \"-ar\", str(SR), \"-\"], capture_output=True, check=True).stdout"
+    ],
+    "sha256": "d20d595dc884eb0c6359abd8837f2ce067e80757600f4b5dcc57c9b26d51cd2b"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/editor-notes-lime-pixel/code/scenes/make_textures.py.txt": {
+    "lines": 60,
+    "sections": [
+      "# тёмная: почти чёрный, шум клеток, тусклое салатовое свечение лесенкой",
+      "# светлая: молочный фон, салатовые пятна пикселями",
+      "# кремовая «бумага» как в референсе pixelated — без пятен, едва заметная сетка"
+    ],
+    "dependencies": [
+      "numpy",
+      "struct"
+    ],
+    "review": [],
+    "sha256": "aed562bfe25567638ea87d38ad34e06696031219d4676db99d6212310aee1265"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/editor-notes-lime-pixel/code/scenes/pixel.py.txt": {
+    "lines": 103,
+    "sections": [
+      "# ── пиксельные иконки: сетка символов → SVG из квадратов ──",
+      "# Кубики-тетрамино (сцена «погружённым», вариант M3)"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "5a9b049a53a7facc3562a67c224e7e46a1bbf83adbba817d48d09744decd8912"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/editor-notes-lime-pixel/code/sfx/mix.py.txt": {
+    "lines": 38,
+    "sections": [
+      "# Lo-Fi на фразе титула, сила 50%: половина сухого голоса + половина «узкой» копии (полоса 350–3200 Гц, грубее разрядность).",
+      "# Границы окна плавные (50 мс), поэтому щелчков на входе и выходе нет; остальной голос сухой."
+    ],
+    "dependencies": [
+      "json"
+    ],
+    "review": [
+      "import json, pathlib, subprocess, sys",
+      "    r = subprocess.run(cmd, capture_output=True, text=True).stderr",
+      "subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", *inputs, \"-filter_complex\", fc, \"-map\", \"0:v\", \"-map\", \"[a]\", \"-c:v\", \"copy\", \"-c:a\", \"aac\", \"-b:a\", \"192k\", \"-ar\", \"48000\", out], check=True)"
+    ],
+    "sha256": "514f96b445342eef86e8079da5e45ed2462a6b24fddf1846fdf7752b7af1198f"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/editor-notes-lime-pixel/code/sfx/build_sfx.py.txt": {
+    "lines": 136,
+    "sections": [
+      "# звук: файл, громкость относительно других (дБ), выравнивание, макс. длина (с), срез верхов (Гц) для глухих свушей",
+      "# титул: кубики тройки собираются, надписи, клик курсора",
+      "# вспышки на стыках",
+      "# таймер на фильме: тиканье на каждом плане, капсула на склейке",
+      "# смены вставок",
+      "# движение зеркала в первую секунду",
+      "# смысловые переходы: вуш + райзер (хук → титул, рассказ → «тот же принцип», ракурсы → «это реально работает»)",
+      "# просто длинные вуши: титул → фильм, экран пополам → кадры/ракурсы",
+      "# маленькие слова субтитров — AppleClick на каждое слово, не больше пяти на фразу. Фразы берём прямо из графики (build_gfx.CAPS)",
+      "# те же маленькие слова на вставках: попкорн и «меняя почаще»",
+      "# акценты субтитров",
+      "# попкорн: пачка, зёрна, слова",
+      "# экран пополам: плеер, слова, акцент, плашка",
+      "# кадры / ракурсы",
+      "# клик приходит в момент, когда слово уже видно: подъём слова идёт .35 с (power3.out), половину прозрачности проходит за ~.07 с"
+    ],
+    "dependencies": [
+      "json",
+      "numpy"
+    ],
+    "review": [
+      "import json, os, pathlib, subprocess, wave",
+      "CAPS = eval(src[src.index(\"CAPS = [\") + 7: src.index(\"]\\n\", src.index(\"CAPS = [\")) + 1], {\"DUR\": DUR})",
+      "    raw = subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-i\", str(PACK / rel), \"-f\", \"f32le\", \"-ac\", \"2\", \"-ar\", str(SR), \"-\"], capture_output=True, check=True).stdout"
+    ],
+    "sha256": "34bb0619abae0a130134fae0d19a57b0bfecd9a43023063e4f7d85523384e568"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/editor-notes-lime-pixel/code/templates/brand.py.txt": {
+    "lines": 16,
+    "sections": [],
+    "dependencies": [],
+    "review": [],
+    "sha256": "f5bc0d85ca532b0ce3bbdc29384911280867941ce8e615baadcdf5386e05eb90"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/styles/editor-notes-lime-pixel/code/templates/prep_broll.sh.txt": {
+    "lines": 16,
+    "sections": [
+      "# Обработка B-roll для вставок: вертикаль 1080x1920, хроматическое размытие по краям кадра и виньетка.",
+      "# Запуск: ./prep_broll.sh вход.mp4 выход.mp4 [начало] [длительность]",
+      "# маска края: 0 в центре кадра, плавно растёт к краям (эллипс)"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "16a4927862947dbbbe9d6d190459809af97ddc339a188045c867fc3ef5ae8a0c"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/15-post-card/index.html": {
+    "lines": 58,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "blur",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "cb36d9b95813328551513359e9041280a4ec940adebdabe5aadf63e9f485b617"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/15-post-card/spec.md": {
+    "lines": 15,
+    "sections": [
+      "# 15-post-card — Карточка поста",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "77a404adc71aeec831d652daa989c7463055661453f5167351b7023a6566f666"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/15-post-card/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Карточка поста"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "bf9c7cbf017a50b0fc64c030449922243755feea1fa022c1762b9bcfe8dea6a6"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/20-notification-cloud/index.html": {
+    "lines": 87,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "68bba5b654e9e4deb33545b496937605edc8620152229ce0ee5129350e620744"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/20-notification-cloud/spec.md": {
+    "lines": 14,
+    "sections": [
+      "# 20-notification-cloud — Облако уведомлений → календарь → фраза",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "23090f132815a92928e32ad1f7e990bcf11d86e365e0663f41865d868e46f2ff"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/20-notification-cloud/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Облако уведомлений → календарь → фраза"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "66f65a38261932e43cad960f6852a5199bbe63f906e1a936e1b76a729fff0071"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/08-subscribe-click/index.html": {
+    "lines": 64,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "31cb2c64d6e0c22f08308c27043823e838c2d4c727d065ab705c2df30462290e"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/08-subscribe-click/spec.md": {
+    "lines": 14,
+    "sections": [
+      "# 08-subscribe-click — Нажатие «Подписаться»",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "75552c51c1d9ee979889ee734322ba345ae3e21dac70ded8132584ab830c73fe"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/08-subscribe-click/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Нажатие «Подписаться»"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "5322713d7217e468360cdfe02cae60a214db2590cb7a9049facade120ee6a069"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/28-line-chart/index.html": {
+    "lines": 70,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "2ef6cc4de229eebb9301dae0715255ce0c3a797e9a336585c6e2a88f4bdb7b69"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/28-line-chart/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 28-line-chart — Линейный график",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "458581bfa5f82fc5deae2f02c93d25065545a64c5e732498939e5c95144de2ca"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/28-line-chart/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Линейный график"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "3bbc0c8d6f61995e6a4b02c12ef4384da9d25b0caa76ae075d09546fa532b45b"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/29-donut-chart/index.html": {
+    "lines": 56,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "024c2f296662f97d992987676dccf42bed7c25ffd6fe1b6f8a31e454d8b1b5fe"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/29-donut-chart/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 29-donut-chart — Кольцевая диаграмма",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "91191a2d92591ba75392ec64bd35a3338b173e6329cc637590d95a35b2d0050b"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/29-donut-chart/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Кольцевая диаграмма"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "9df7d7cb398c942f0246677b8a4e04893b56d04998c8dfdb27b00bb5416d3c63"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/11-story-carousel/index.html": {
+    "lines": 65,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "3119eebeb8508927c15402aa3aeb9476328f23078b12b3483dfcc79f411c46c4"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/11-story-carousel/spec.md": {
+    "lines": 11,
+    "sections": [
+      "# 11-story-carousel — Лента сторис",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "281d9da93509942c54226fd97cfe4ea5ccbcae0194662fbd6a7d3d2fd08d2b62"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/11-story-carousel/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Лента сторис"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "d1c894abfab8fcb64ef000ad21bdb1b43a22ad54d58d379cfdd27457a22da502"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/21-calendar-flip/index.html": {
+    "lines": 66,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js",
+      "the"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "c19473a43fa89ec8c35b333643a44954b7dc8497815a264d763d3903119df932"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/21-calendar-flip/spec.md": {
+    "lines": 12,
+    "sections": [
+      "# 21-calendar-flip — Перекидной календарь 1 → 31",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "3d0db644d30482a4f12b02de12cab335b5767c766c41a2ae54ae37dcb5a10e3a"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/21-calendar-flip/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Перекидной календарь 1 → 31"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "47e40ca198ab6020003e83b2d9d50ede840ef7bb1c4cd458ec073bac5ceb06eb"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/16-folder-open/index.html": {
+    "lines": 101,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "053ca35196ff275d9270ad18942a202e60a4301ff0ca34979643923f5043f7cc"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/16-folder-open/spec.md": {
+    "lines": 15,
+    "sections": [
+      "# 16-folder-open — Папка → окно → фото",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "dead78113037ea09aaa845723ae36486583d69e42d34a0e49a0611b6e89223fa"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/16-folder-open/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Папка → окно → фото"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "deac292ba76db0a4de7949d88524cdb79a10025aa20d8b9681021304e478e544"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/04-imessage-chat/index.html": {
+    "lines": 68,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js",
+      "the"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "fd1227e38c378212b30ca60bf65d75046487cefe484b69de0133971ab2955b65"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/04-imessage-chat/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 04-imessage-chat — Переписка iMessage",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "48de141f80a054a6bfd4ad66b6e5f2fcff8330e742fdb2bdfd1145bb1d2dbd1d"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/04-imessage-chat/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Переписка iMessage"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "38fdf3f4281d49a56969d76f27cf05fe44295bbcdc7599549d06172a6f0f39b5"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/10-ai-prompt-flow/index.html": {
+    "lines": 113,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "2c93d7fccce9436dd4649e3bca1776ceb70600b6d87613a0958987f1525faf37"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/10-ai-prompt-flow/spec.md": {
+    "lines": 15,
+    "sections": [
+      "# 10-ai-prompt-flow — Запрос к ассистенту",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "6170aa9a301ed1658b7a5b860185a41f3ab688b5478e0948eead1c48fd277cc3"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/10-ai-prompt-flow/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Запрос к ассистенту"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "3ad061748a748854d3720ec345e6d89343b91d13ef9af0e4d23b358ef539e4ec"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/07-slide-titles/index.html": {
+    "lines": 58,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "713e9f777f5c612e20b4be5cbf976ef6997dd78611e224afe532af8af658eb35"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/07-slide-titles/spec.md": {
+    "lines": 12,
+    "sections": [
+      "# 07-slide-titles — Слайды с заголовками (параллакс)",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "84ec942ed6aa268c82938c02abec4e94c25fff8647ea698f0ab319fa8031ff5f"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/07-slide-titles/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Слайды с заголовками (параллакс)"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "c2a0ac09c29a8e201513de8dc384d6d3eb21bbeef1124ff012661d623060d6fc"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/09-stats-bubble/index.html": {
+    "lines": 49,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "fa8d759fc4699310aaca1aea8ac0f8c2a36530074f82db9c142478ec756e63fc"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/09-stats-bubble/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 09-stats-bubble — Облачко статистики",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "b4904516e6711877630ad4c38ecfb503922c5a6480e6b0c59812bb3ba391a3c5"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/09-stats-bubble/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Облачко статистики"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "a268c0ff02336f757aaf044a70cb17291e00ffc49aa432fe602d146d9745b006"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/shared/icons.js": {
+    "lines": 39,
+    "sections": [],
+    "dependencies": [],
+    "review": [
+      "    if (p) el.innerHTML = '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\">' + p + '</svg>';"
+    ],
+    "sha256": "341374b20e023a319c7962b226e8e45c206dcae1f26e93cadde546dfbe097a12"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/shared/apple.css": {
+    "lines": 39,
+    "sections": [],
+    "dependencies": [],
+    "review": [],
+    "sha256": "bd9c416bfac3a8a2d004c1c1566f6a3633e8516402ed913fe4142360b7da4b45"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/30-bar-chart/index.html": {
+    "lines": 55,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "632fbee881d09842b2e3d32e9ca08210a098bb5960285f8d2cf506e499e829f2"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/30-bar-chart/spec.md": {
+    "lines": 14,
+    "sections": [
+      "# 30-bar-chart — Столбчатая диаграмма",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "787747c68fa4421464a9da6ae1a366ea298033309dff30f1bdb0d7f7843d764a"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/30-bar-chart/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Столбчатая диаграмма"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "f766b716b9a499f2aa0382ab5d14bfa8f5abc947c71658eea837888373369bf5"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/01-icon-row-pop/index.html": {
+    "lines": 47,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js",
+      "the"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "6f5e26de3107afd0479b8e9b1a636c426b82bf580dac1ec5b2594288eb725056"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/01-icon-row-pop/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 01-icon-row-pop — Ряд иконок с пружинкой",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "3e3fdd3d6e6213d3e601a88e909d0c0de7cc7e99585046cfe3a488c72fcc31af"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/01-icon-row-pop/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Ряд иконок с пружинкой"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "1b419d15f91965f7b91eeebee665ad7cf98cba7098aef9ce973939df007fc62b"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/02-glow-button-hover/index.html": {
+    "lines": 87,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "c2010d2a7e41a1075ff531e55383423bd5cceac5ef1c6d02994c26a8e3349fbc"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/02-glow-button-hover/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 02-glow-button-hover — Кнопка со свечением (hover)",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "37a05a17e51eff2d36709bba1aa57111bbf26126331c011d88515ec3d15eaf90"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/02-glow-button-hover/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Кнопка со свечением (hover)"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "80a407eeeb1d3fdc88ef09a3e50dfb7261ced603cf822be29d299ecdf44b5e06"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/13-hire-cards-orbit/index.html": {
+    "lines": 133,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "f879d4718ee136fc7838e74a85129b3abf3cc2e70ed5b3c0a06d3e8123f0e761"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/13-hire-cards-orbit/spec.md": {
+    "lines": 18,
+    "sections": [
+      "# 13-hire-cards-orbit — Нанять → отзывы → орбита",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "7d54290767fd4a24c0641a1f60223ffdbdfc1319795ec37aa1b3b2e3babe45c4"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/13-hire-cards-orbit/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Нанять → отзывы → орбита"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "d42f6f2ed4471768e35e575a11a5d37731da13a551dfe99facc8099772654aa2"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/03-handle-pill/index.html": {
+    "lines": 59,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "460",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "fa96adc154a036a8d674d5389352618702fc50b27841dd9983fac88fef4cd1fb"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/03-handle-pill/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 03-handle-pill — Плашка с ником",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "980a5c23c953e6fc81a6e96a254dcae5d49435adbfbcd91e0c95e630c9fb6741"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/03-handle-pill/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Плашка с ником"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "82f4a2a2ad191beee9527b738f5b6cfc0044260108a2d77c7e646e7fc4383875"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/26-live-avatar/index.html": {
+    "lines": 64,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js",
+      "tiny"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "25778016533c0e37eba4383537ec4849c4f9e0a27048b62587c753b33d08a1ad"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/26-live-avatar/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 26-live-avatar — Аватар LIVE",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "29da79162d65c4f7252713c5da5e6a4eedbf3d725e51d81912ab90283f5a362d"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/26-live-avatar/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Аватар LIVE"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "96dc1b6328c1d1d4259ed33f3e0a8303175c9133735a4e888cdfbed8c5ec3dfb"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/32-icon-pop/index.html": {
+    "lines": 38,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "c8433420ff37f2833fad104d8770a275570d6c57e298064d1ad383da8849c5c9"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/32-icon-pop/spec.md": {
+    "lines": 12,
+    "sections": [
+      "# 32-icon-pop — Иконка-кнопка Play",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "37b31b070130b635e0d17e977c2a8f3ed98764dafb0fb67e50a19909d361e331"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/32-icon-pop/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Иконка-кнопка Play"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "52ca17df3425952dcf5c92da1aa22462752dcef5d3c5cff23026344a609fb12e"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/18-destination-carousel/index.html": {
+    "lines": 86,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js",
+      "the"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "b29506b2141c5784a6c5021b43fc5c406b7dc20ca19d4d29c738b3cf1c77a326"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/18-destination-carousel/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 18-destination-carousel — Карусель направлений",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "a1126fbb030b10ede2eef7e8dfff35b6c819e0c6c2f1776c79e79d7bc5c94848"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/18-destination-carousel/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Карусель направлений"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "f0ffbd975179f94584f7e3e64820ff1b3180267b88450c6ee6a0ece49b72877f"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/25-message-banner/index.html": {
+    "lines": 53,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "85",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js",
+      "span"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "7656a95154d85f9ac6861cacde54b5c2e9a69fb7552841f4e72e89eb1d363f07"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/25-message-banner/spec.md": {
+    "lines": 14,
+    "sections": [
+      "# 25-message-banner — Баннер сообщения",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "3c65c7bc5916278b1fadbd6f4ca0fb09b93349f9d3e4a9d77773b3640ee5a19d"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/25-message-banner/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Баннер сообщения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "f862327534c12fa5edd3015ac3e16b33750f0b1e8155081132c44e30c6c28f3f"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/23-five-stars/index.html": {
+    "lines": 45,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "0d32776baca8ab3091eabb891526aec77d13d71ab562c5ac0faa78668b6979d4"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/23-five-stars/spec.md": {
+    "lines": 12,
+    "sections": [
+      "# 23-five-stars — Пять звёзд",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "dcaa9e29901f63d6b7fe775896d0350f8736b9c09c6ce2ad5b57181355e6f766"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/23-five-stars/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Пять звёзд"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "6aa2c9279c6f997c4e909dda99bad94996b8ba225d5ab6d2c2eb65b8a3f1efc2"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/22-continue-done/index.html": {
+    "lines": 41,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "dark",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "f7a551bad9b6721d944815a9f55bb00a498f4ac0aafb03e24b9d0e8c7133d5a3"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/22-continue-done/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 22-continue-done — Кнопка «Продолжить» → «Готово»",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "f9444b16cdd80b839bcd6867b70225a6874cbbaf5cb65d1c6ebdc939b923e05c"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/22-continue-done/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Кнопка «Продолжить» → «Готово»"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "93eeb48a30c8fb506891955ce0df9a51aea766f553f4cc0affedeaf9f0fee323"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/17-gallery-generate/index.html": {
+    "lines": 80,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "43582b2e0f330771d2ead3af368a789afef9c584f80c5c8b9e303427c08a9fe3"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/17-gallery-generate/spec.md": {
+    "lines": 14,
+    "sections": [
+      "# 17-gallery-generate — Сайт: картинки → генерация сетки",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "fd872c0c60aafbc185ccb4a9b11599c9d78335c2612e4cb0b47757081b7d0eef"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/17-gallery-generate/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Сайт: картинки → генерация сетки"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "99e056f13b538f544be6d43c61449fe05dc71e3d73a7fbcb1681bb4edd5147a3"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/27-transactions-feed/index.html": {
+    "lines": 55,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "f02f472bed7deea1d7416a927db54f70c4c85a097e4919e41f03c4c0c3802ceb"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/27-transactions-feed/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 27-transactions-feed — Лента операций",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "b59b64e552f3ebc1c89392cf3fb2c36452d54d71b314e1f0ce310ee05c6505bc"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/27-transactions-feed/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Лента операций"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "2288f606d35b352a7cbdca56093cdcf575815b02ce0e6792c82395fd38838cbd"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/24-notification-stack/index.html": {
+    "lines": 67,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "above",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "e7d74701ed487c079f3b95da470c19f46b745eec31087b976efd2d58dfe9624c"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/24-notification-stack/spec.md": {
+    "lines": 10,
+    "sections": [
+      "# 24-notification-stack — Стопка уведомлений на iPhone",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "748fcec7e394f7bee825fccaeed76f6d3116158ae538ba9534459851f7c06b4b"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/24-notification-stack/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Стопка уведомлений на iPhone"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "1765c5c6fdf59da36ac64324d694901dfd997bce71655c332963ed84aa72b406"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/12-cta-line-reveal/index.html": {
+    "lines": 48,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "below",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "cc4aa65b2abc3bb9f62dc9cd02ea0d950c1304ef5815d9dea47b01acf87834d0"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/12-cta-line-reveal/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 12-cta-line-reveal — Призыв: строки из-под маски",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "e9ba417f27bb764349c9ae2a952cfa0c1bb45ac60037fb617708573683668f06"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/12-cta-line-reveal/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Призыв: строки из-под маски"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "5db01924f21e010321c36484796fb52139c023f841e883a8c83a118a84b8e3d7"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/19-checklist-toggle/index.html": {
+    "lines": 75,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "ac931c7e4fd3307924af2d6b375803e4dd47b8df561e59dae945504b29091a1e"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/19-checklist-toggle/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 19-checklist-toggle — Чек-лист задач",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "36f5d5cf891ec6d2c41da5cc216337ee3d7ecaebe1713185a0cef724e2e9d5fe"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/19-checklist-toggle/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Чек-лист задач"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "4b7fea58938be486367ff6d10eba83dbebe4e41c4d207a99eebd97db086ff4ad"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/14-widgets-dock-photo/index.html": {
+    "lines": 112,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js",
+      "the"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "8fa9c1d34d65d86c0aaee3f510077914c17f5a9eea015ae41b3882ffda61651c"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/14-widgets-dock-photo/spec.md": {
+    "lines": 17,
+    "sections": [
+      "# 14-widgets-dock-photo — Дата → виджет → док → фото",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "56fcbec140d9c6cd37de907ab600737939f58692177635a6e1103649d41cfaf6"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/14-widgets-dock-photo/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Дата → виджет → док → фото"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "38de77f94f5b83e73ba2e6ca40c111ad4a8c9450d7dbdc25dcc7b55e1edc7103"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/31-phone-chat/index.html": {
+    "lines": 75,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "63cc5b1408606482947c6d1a6cb0ea921854c8e3429c26f1be530938d8a05235"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/31-phone-chat/spec.md": {
+    "lines": 13,
+    "sections": [
+      "# 31-phone-chat — Переписка в iPhone",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "e11a73a293409e0cd2c92867ec40f12dd217f4b5df4f0337d4595bb4896f3f1b"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/31-phone-chat/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Переписка в iPhone"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "6bb84ad3b58898eec01420a5c4ac8f3406a85c4e44e6faf867504018e2b1ab07"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/05-cover-carousel/index.html": {
+    "lines": 64,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "ea757ae7fd1b68861417bc673422d14c261a1e1192ca1500601fe0c3c27711a0"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/05-cover-carousel/spec.md": {
+    "lines": 12,
+    "sections": [
+      "# 05-cover-carousel — Карусель карточек",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "74ef66fa9713d35eb20c2844e63500d845f7f280d0470c1ee6374c7e9cf5a88c"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/05-cover-carousel/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Карусель карточек"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "108da222b6b74294f91cfc43012bd6d5bcf9ab8ca0dafad4ee0a073da0b5002e"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/06-orbit-cluster/index.html": {
+    "lines": 86,
+    "sections": [],
+    "dependencies": [
+      "../shared/apple.css",
+      "../shared/icons.js",
+      "blur",
+      "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js",
+      "the"
+    ],
+    "review": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>"
+    ],
+    "sha256": "7bc88267375848ac631c63a3bb9e62439fb165e1bd71dbeb7a14c9aa7b7ca06e"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/06-orbit-cluster/spec.md": {
+    "lines": 14,
+    "sections": [
+      "# 06-orbit-cluster — Аватар с орбитой приложений",
+      "## Тайминги движения"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "b7f5762fdaf8edb34bb83046ee2fcb3828598414e1da67ba6c70b09eb6dc274f"
+  },
+  "vendor/reels-claude-kit/skills/reels-animation-library/library/06-orbit-cluster/notes.md": {
+    "lines": 9,
+    "sections": [
+      "# Как использовать: Аватар с орбитой приложений"
+    ],
+    "dependencies": [],
+    "review": [],
+    "sha256": "712d953af06dead4989c11eb522132401ba2b4df1bc51aad89582bd3ac7f4b83"
+  }
+}
