@@ -1,5 +1,7 @@
 # MotionStudio
 
+[Готовые промпты для запуска видеопроектов и создания новых стилей](PROMPTS.md)
+
 [Premium Beauty v1.0](library/styles/premium-beauty-v1/STYLE.md) · `$premium-beauty-motion` · Новый проект через `npm run beauty -- init projects/my-beauty`.
 
 Локальная студия для вертикальной графики. Все команды выполняются из этой папки в Terminal. [Отчёт запуска](reports/READY.md) · [Каталог сцен](library/animations/INDEX.md) · [Эффекты](library/sounds/catalog.json).
