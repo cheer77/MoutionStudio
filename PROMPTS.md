@@ -17,6 +17,12 @@
 Выровняй голос, добавь мягкие звуки из библиотеки. Выполни check и render через npm run beauty. Подмешай разрешённую или созданную локально лёгкую музыку с приглушением под речь. Сохрани новый MP4 в results/ (1080×1920, 30 fps, AAC 48 кГц). Проверь кадры, звук и синхронность.
 ```
 
+## Premium Beauty Motion · дополнительные компоненты v1.0
+
+[Инструкция](library/styles/premium-beauty-components/README.md) · [Аудит навыков](reports/beauty-skills.md)
+
+> Используй $premium-beauty-motion и расширение library/styles/premium-beauty-components. Видео [путь], фото [пути], длительность [30–40 с], палитра [авто], пожелания [текст]. Подключи video-planning, motion-design-craft, ffmpeg-essentials, vertical-shorts, captions-subtitles, audio-mixing и video-qa. Покажи продукт, нанесение и результат. Добавь макроплан, блики, анимированные субтитры, музыку с приглушением под голос и финальную карточку. Сохрани естественный фон. Выполни check и render через run.mjs расширения, проверь звук и кадры. Сохрани новый MP4 в results/.
+
 ## Premium Beauty Motion · Эксперимент на базе v1.0
 
 Для нового ролика с приёмами из дополнительного референса. [Базовая версия](library/styles/premium-beauty-v1/STYLE.md) остаётся доступной в исходном виде.
